@@ -5,11 +5,9 @@
 (function () {
   'use strict';
 
-  // Apply saved theme immediately
+  // Apply saved theme if user explicitly toggled it; default is always light
   const savedTheme = localStorage.getItem('cl-theme');
-  if (savedTheme) {
-    document.documentElement.setAttribute('data-theme', savedTheme);
-  } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+  if (savedTheme === 'dark') {
     document.documentElement.setAttribute('data-theme', 'dark');
   }
 
