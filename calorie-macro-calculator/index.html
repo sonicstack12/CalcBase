@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calorie, TDEE, BMI &amp; Macro Calculator (2026) — Mifflin-St Jeor</title>
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="keywords" content="calorie calculator, tdee calculator, bmr calculator, bmi calculator, macro calculator, daily calorie intake calculator, mifflin st jeor calculator, protein carbs fat calculator">
+  <meta name="description" content="Calculate your BMI, Basal Metabolic Rate (BMR), Total Daily Energy Expenditure (TDEE), and daily Protein, Carbs, and Fat macros for fat loss, maintenance, or lean muscle gain.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://calcbase.com/calorie-macro-calculator/">
+  <meta property="og:title" content="Calorie, TDEE, BMI &amp; Daily Macro Calculator">
+  <meta property="og:description" content="Science-backed Mifflin-St Jeor BMR, TDEE, BMI, and daily macro targets in US or Metric units.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://calcbase.com/calorie-macro-calculator/">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "BMI, TDEE & Daily Macro Calculator",
+        "url": "https://calcbase.com/calorie-macro-calculator/",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "All",
+        "description": "Calculate BMI, BMR (Mifflin-St Jeor), TDEE maintenance calories, and daily protein/carb/fat macro grams.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcbase.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Calorie & Macro Calculator", "item": "https://calcbase.com/calorie-macro-calculator/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How many calories should I cut to lose 1 pound per week?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A daily deficit of 500 calories below your Total Daily Energy Expenditure (TDEE) equals 3,500 calories per week, which typically results in ~1 pound of fat loss per week." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to calculator</a>
+  <div class="top-strip">
+    <div class="top-strip-inner">
+      <span>100% Client-Side Math · Zero Data Leaves Your Browser</span>
+      <span>Updated for 2026 · <a href="/about/">Formula Methodology</a></span>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs><linearGradient id="cl-g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#047857"/></linearGradient></defs>
+          <rect width="64" height="64" rx="16" fill="url(#cl-g)"/>
+          <rect x="14" y="14" width="36" height="36" rx="8" stroke="#fff" stroke-width="3.5" stroke-opacity="0.92"/>
+          <path d="M22 25h20M22 33h10M22 41h10" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+          <rect x="37" y="31" width="6" height="12" rx="2" fill="#34d399"/>
+        </svg>
+        CalcBase <span class="brand-tag">2026</span>
+      </a>
+      <nav id="primary-nav" class="nav-links" aria-label="Primary">
+        <a href="/mortgage-loan-calculator/">Mortgage</a>
+        <a href="/salary-hourly-converter/">Salary</a>
+        <a href="/debt-payoff-calculator/">Debt Payoff</a>
+        <a href="/freelance-tax-calculator/">1099 Tax</a>
+        <a href="/compound-interest-fire-calculator/">FIRE</a>
+        <a href="/calorie-macro-calculator/" class="active">Calories</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">🌙 Dark</button>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>/</span> <span>Calorie, TDEE &amp; Macro Calculator</span>
+    </nav>
+
+    <section class="page-hero">
+      <h1>Daily Calorie, TDEE, BMI &amp; Macro Calculator</h1>
+      <p class="subtitle">Calculate your Body Mass Index (BMI), Basal Metabolic Rate (Mifflin-St Jeor), maintenance calories (TDEE), and exact daily Protein, Carbs, and Fat targets.</p>
+      <div class="trust-badges">
+        <span class="trust-badge">✓ Mifflin-St Jeor Formula</span>
+        <span class="trust-badge">✓ US (lbs/ft) &amp; Metric (kg/cm)</span>
+        <span class="trust-badge">✓ Instant Macro Split</span>
+      </div>
+    </section>
+
+    <div class="calc-layout">
+      <section class="card" aria-label="Body & Activity Inputs">
+        <div class="card-header">
+          <h2 class="card-title">Body Metrics &amp; Fitness Goal</h2>
+          <button type="button" class="btn" id="reset-btn">Reset</button>
+        </div>
+
+        <div class="preset-bar" aria-label="Macro Split Presets">
+          <button type="button" class="preset-btn" data-macro="balanced">Balanced (30P / 40C / 30F)</button>
+          <button type="button" class="preset-btn" data-macro="protein">High-Protein (40P / 35C / 25F)</button>
+          <button type="button" class="preset-btn" data-macro="keto">Low-Carb / Keto (30P / 10C / 60F)</button>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="units">Units</label>
+            <select id="units">
+              <option value="metric">Metric (kg / cm)</option>
+              <option value="imperial">US Imperial (lbs / inches)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="sex">Sex</label>
+            <select id="sex">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="age">Age (Years)</label>
+            <input type="number" id="age" min="15" max="100" step="1" value="30">
+          </div>
+
+          <div class="field">
+            <label for="weight" id="weight-label">Weight (kg)</label>
+            <input type="number" id="weight" min="30" max="400" step="0.5" value="75">
+          </div>
+
+          <div class="field">
+            <label for="height" id="height-label">Height (cm)</label>
+            <input type="number" id="height" min="40" max="240" step="0.5" value="176">
+          </div>
+
+          <div class="field">
+            <label for="activity">Activity Level</label>
+            <select id="activity">
+              <option value="1.2">Sedentary (Desk job, little exercise)</option>
+              <option value="1.375">Lightly Active (1–3 days/wk)</option>
+              <option value="1.55" selected>Moderately Active (3–5 days/wk)</option>
+              <option value="1.725">Very Active (6–7 days/wk)</option>
+              <option value="1.9">Athlete (2× daily training)</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label for="goal">Daily Calorie Goal</label>
+            <select id="goal">
+              <option value="-500">Fat Loss (−500 kcal/day · ~1 lb/wk)</option>
+              <option value="-250">Mild Cut (−250 kcal/day · ~0.5 lb/wk)</option>
+              <option value="0" selected>Maintain Weight (0 kcal)</option>
+              <option value="300">Lean Muscle Gain (+300 kcal/day)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="share-btn">🔗 Copy Share Link</button>
+          <button type="button" class="btn" id="save-btn">★ Save Scenario</button>
+          <button type="button" class="btn" onclick="window.print()">🖨 Print / PDF</button>
+        </div>
+      </section>
+
+      <aside class="results-sticky" aria-label="Daily Calorie Results">
+        <div class="kpi-hero">
+          <div class="kpi-label">Target Daily Calories</div>
+          <div class="kpi-value tnum" id="res-target">0 kcal</div>
+          <div class="kpi-sub tnum" id="res-sub">Maintenance (TDEE): 0 kcal · BMR: 0 kcal</div>
+
+          <div class="kpi-grid">
+            <div class="kpi-mini">
+              <div class="label">Body Mass Index (BMI)</div>
+              <div class="val tnum" id="res-bmi">0.0</div>
+            </div>
+            <div class="kpi-mini">
+              <div class="label">BMI Category</div>
+              <div class="val tnum" id="res-bmi-cat">Normal</div>
+            </div>
+            <div class="kpi-mini">
+              <div class="label">Daily Protein</div>
+              <div class="val tnum" style="color:var(--primary);" id="res-p">0g</div>
+            </div>
+            <div class="kpi-mini">
+              <div class="label">Carbs / Fats</div>
+              <div class="val tnum" id="res-cf">0g / 0g</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom:10px;">Daily Macro Breakdown</h3>
+          <div class="stacked-bar" aria-hidden="true">
+            <div id="bar-p" class="bar-seg" style="background:#1d4ed8;width:30%;"></div>
+            <div id="bar-c" class="bar-seg" style="background:#047857;width:40%;"></div>
+            <div id="bar-f" class="bar-seg" style="background:#f59e0b;width:30%;"></div>
+          </div>
+          <ul class="breakdown-list">
+            <li><span>Protein (4 kcal/g)</span><strong class="tnum" id="bk-p">0g (0 kcal)</strong></li>
+            <li><span>Carbohydrates (4 kcal/g)</span><strong class="tnum" id="bk-c">0g (0 kcal)</strong></li>
+            <li><span>Dietary Fat (9 kcal/g)</span><strong class="tnum" id="bk-f">0g (0 kcal)</strong></li>
+          </ul>
+        </div>
+
+        <!-- SWAP FOR ADSENSE / MEDIAVINE 300x250 -->
+        <a href="/salary-hourly-converter/" class="ad-slot ad-slot-rect house-ad" aria-label="Salary Converter">
+          <span class="house-ad-badge">Daily Finance Tool</span>
+          <h4>Check Your Net Hourly &amp; Bi-Weekly Pay</h4>
+          <p>Convert salary or hourly wages into net take-home pay across every pay frequency.</p>
+          <span class="house-ad-cta">Open Salary Converter →</span>
+        </a>
+      </aside>
+    </div>
+
+    <!-- SWAP FOR ADSENSE / MEDIAVINE 728x90 -->
+    <a href="/compound-interest-fire-calculator/" class="ad-slot ad-slot-banner house-ad house-ad-banner" aria-label="FIRE Calculator">
+      <div>
+        <span class="house-ad-badge" style="margin-bottom:4px;display:inline-block;">Long-Term Planning</span>
+        <h4 style="margin:2px 0 4px;">Plan Your Financial Independence (FIRE)</h4>
+        <p>Model inflation-adjusted wealth growth and your 4% safe withdrawal target.</p>
+      </div>
+      <span class="house-ad-cta">Open FIRE Calculator →</span>
+    </a>
+
+    <section class="editorial">
+      <article>
+        <h2>How the Mifflin-St Jeor Equation Calculates TDEE</h2>
+        <p>The Mifflin-St Jeor equation is widely regarded by registered dietitians as the most accurate standard formula for estimating resting metabolic rate (BMR) in healthy adults.</p>
+        <div class="formula-box">
+          Men: BMR = (10 × weight_kg) + (6.25 × height_cm) − (5 × age) + 5<br>
+          Women: BMR = (10 × weight_kg) + (6.25 × height_cm) − (5 × age) − 161<br>
+          TDEE = BMR × Activity Multiplier
+        </div>
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>How many calories should I cut to lose 1 pound per week?</summary>
+            <p>Eating 500 kcal/day below your maintenance TDEE creates a 3,500 kcal weekly deficit, targeting roughly 1 lb of fat loss per week.</p>
+          </details>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <a class="brand" href="/" style="margin-bottom:10px;">
+          <svg class="brand-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true" style="width:28px;height:28px;">
+            <defs><linearGradient id="cl-gf" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#047857"/></linearGradient></defs>
+            <rect width="64" height="64" rx="16" fill="url(#cl-gf)"/>
+            <rect x="14" y="14" width="36" height="36" rx="8" stroke="#fff" stroke-width="3.5" stroke-opacity="0.92"/>
+            <path d="M22 25h20M22 33h10M22 41h10" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+            <rect x="37" y="31" width="6" height="12" rx="2" fill="#34d399"/>
+          </svg>
+          CalcBase
+        </a>
+        <p>Independent, client-side financial, tax, health, and AI cost calculators engineered for speed and transparency.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <ul>
+          <li><a href="/mortgage-loan-calculator/">Mortgage &amp; Loan Calculator</a></li>
+          <li><a href="/salary-hourly-converter/">Salary &amp; Hourly Converter</a></li>
+          <li><a href="/debt-payoff-calculator/">Debt Payoff Calculator</a></li>
+          <li><a href="/freelance-tax-calculator/">Freelance Tax Calculator</a></li>
+          <li><a href="/compound-interest-fire-calculator/">Compound Interest &amp; FIRE</a></li>
+          <li><a href="/calorie-macro-calculator/">Calorie &amp; Macro Planner</a></li>
+          <li><a href="/solar-roi-calculator/">Solar ROI Calculator</a></li>
+          <li><a href="/ai-token-cost-calculator/">AI Token Cost Calculator</a></li>
+          <li><a href="/saas-unit-economics-calculator/">SaaS Unit Economics</a></li>
+          <li><a href="/adsense-mediavine-rpm-calculator/">AdSense &amp; Mediavine RPM</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Standards</h4>
+        <ul><li><a href="/about/">About &amp; Methodology</a></li></ul>
+      </div>
+      <div>
+        <h4>Legal &amp; Support</h4>
+        <ul>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/contact/">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-disclaimer">
+      <strong>Health Disclaimer:</strong> Calorie, BMI, and macro outputs are general nutritional estimates for healthy adults and do not constitute medical or dietetic advice. Consult a physician before starting any diet or exercise program.
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CalcBase. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script src="/assets/common.js"></script>
+  <script>
+    (function () {
+      const DEFAULTS = { units: 'metric', sex: 'male', age: 30, w: 75, h: 176, act: 1.55, goal: 0, pPct: 30, cPct: 40, fPct: 30 };
+      let state = CalcUI.loadStateFromUrl(DEFAULTS);
+
+      const els = {
+        units: document.getElementById('units'),
+        sex: document.getElementById('sex'),
+        age: document.getElementById('age'),
+        w: document.getElementById('weight'),
+        h: document.getElementById('height'),
+        wLabel: document.getElementById('weight-label'),
+        hLabel: document.getElementById('height-label'),
+        act: document.getElementById('activity'),
+        goal: document.getElementById('goal')
+      };
+
+      function applyInputs() {
+        els.units.value = state.units === 'imperial' ? 'imperial' : 'metric';
+        els.sex.value = state.sex === 'female' ? 'female' : 'male';
+        els.age.value = state.age;
+        els.w.value = state.w;
+        els.h.value = state.h;
+        els.wLabel.textContent = state.units === 'imperial' ? 'Weight (lbs)' : 'Weight (kg)';
+        els.hLabel.textContent = state.units === 'imperial' ? 'Height (inches)' : 'Height (cm)';
+        els.act.value = String(state.act);
+        els.goal.value = String(state.goal);
+      }
+
+      function render() {
+        const wKg = state.units === 'imperial' ? state.w * 0.453592 : state.w;
+        const hCm = state.units === 'imperial' ? state.h * 2.54 : state.h;
+        const hM = Math.max(0.5, hCm / 100);
+
+        const bmi = wKg / (hM * hM);
+        let bmiCat = 'Normal', bmiColor = 'var(--success)';
+        if (bmi < 18.5) { bmiCat = 'Underweight'; bmiColor = 'var(--warning)'; }
+        else if (bmi >= 25 && bmi < 30) { bmiCat = 'Overweight'; bmiColor = 'var(--warning)'; }
+        else if (bmi >= 30) { bmiCat = 'Obese'; bmiColor = 'var(--danger)'; }
+
+        const sOffset = state.sex === 'female' ? -161 : 5;
+        const bmr = (10 * wKg) + (6.25 * hCm) - (5 * state.age) + sOffset;
+        const tdee = bmr * state.act;
+        const target = Math.max(1100, tdee + state.goal);
+
+        const pKcal = target * (state.pPct / 100);
+        const cKcal = target * (state.cPct / 100);
+        const fKcal = target * (state.fPct / 100);
+        const pG = Math.round(pKcal / 4);
+        const cG = Math.round(cKcal / 4);
+        const fG = Math.round(fKcal / 9);
+
+        document.getElementById('res-target').textContent = `${CalcUI.fmtNum(target)} kcal`;
+        document.getElementById('res-sub').textContent = `Maintenance (TDEE): ${CalcUI.fmtNum(tdee)} kcal · BMR: ${CalcUI.fmtNum(bmr)} kcal`;
+        document.getElementById('res-bmi').textContent = bmi.toFixed(1);
+        const catEl = document.getElementById('res-bmi-cat');
+        catEl.textContent = bmiCat;
+        catEl.style.color = bmiColor;
+        document.getElementById('res-p').textContent = `${pG}g`;
+        document.getElementById('res-cf').textContent = `${cG}g / ${fG}g`;
+
+        document.getElementById('bar-p').style.width = `${state.pPct}%`;
+        document.getElementById('bar-c').style.width = `${state.cPct}%`;
+        document.getElementById('bar-f').style.width = `${state.fPct}%`;
+
+        document.getElementById('bk-p').textContent = `${pG}g (${Math.round(pKcal)} kcal)`;
+        document.getElementById('bk-c').textContent = `${cG}g (${Math.round(cKcal)} kcal)`;
+        document.getElementById('bk-f').textContent = `${fG}g (${Math.round(fKcal)} kcal)`;
+
+        CalcUI.syncStateToUrl(state);
+      }
+
+      els.units.addEventListener('change', () => {
+        const next = els.units.value;
+        if (next === 'imperial' && state.units === 'metric') {
+          state.w = Math.round(state.w * 2.20462);
+          state.h = Math.round(state.h / 2.54);
+        } else if (next === 'metric' && state.units === 'imperial') {
+          state.w = Math.round(state.w / 2.20462);
+          state.h = Math.round(state.h * 2.54);
+        }
+        state.units = next;
+        applyInputs();
+        render();
+      });
+
+      ['age', 'w', 'h'].forEach((k) => {
+        els[k].addEventListener('input', () => { state[k] = Math.max(1, parseFloat(els[k].value) || 0); render(); });
+      });
+      els.sex.addEventListener('change', () => { state.sex = els.sex.value; render(); });
+      els.act.addEventListener('change', () => { state.act = parseFloat(els.act.value) || 1.55; render(); });
+      els.goal.addEventListener('change', () => { state.goal = parseFloat(els.goal.value) || 0; render(); });
+
+      const MACROS = {
+        balanced: { pPct: 30, cPct: 40, fPct: 30 },
+        protein: { pPct: 40, cPct: 35, fPct: 25 },
+        keto: { pPct: 30, cPct: 10, fPct: 60 }
+      };
+      document.querySelectorAll('[data-macro]').forEach((btn) => {
+        btn.addEventListener('click', () => { state = { ...state, ...MACROS[btn.dataset.macro] }; render(); });
+      });
+
+      document.getElementById('reset-btn').addEventListener('click', () => { state = { ...DEFAULTS }; applyInputs(); render(); });
+      document.getElementById('share-btn').addEventListener('click', () => CalcUI.copyShareUrl());
+      document.getElementById('save-btn').addEventListener('click', () => {
+        const t = document.getElementById('res-target').textContent;
+        CalcUI.saveScenario('Calories', `${t} (${state.pPct}P/${state.cPct}C/${state.fPct}F)`);
+      });
+
+      applyInputs();
+      render();
+    })();
+  </script>
+</body>
+</html>

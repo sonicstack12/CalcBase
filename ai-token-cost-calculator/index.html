@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Token Cost Calculator (2026) — OpenAI, Claude &amp; Gemini API Pricing</title>
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="keywords" content="ai token cost calculator, openai api cost calculator, claude pricing calculator, gemini api cost calculator, llm token calculator, gpt-6 cost estimator, prompt caching savings calculator, batch api cost">
+  <meta name="description" content="Calculate exact LLM API token costs for OpenAI GPT-6, Anthropic Claude 5.5, and Google Gemini 4. Includes prompt caching, Batch API 50% savings, live token counter, and side-by-side model comparison.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://calcbase.com/ai-token-cost-calculator/">
+  <meta property="og:title" content="AI Token Cost Calculator (2026) — Compare OpenAI, Claude &amp; Gemini">
+  <meta property="og:description" content="Estimate monthly LLM API bills with prompt caching, batch discounts, and live text-to-token counting.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://calcbase.com/ai-token-cost-calculator/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "AI Token & LLM API Cost Calculator",
+        "url": "https://calcbase.com/ai-token-cost-calculator/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "description": "Free interactive AI token cost calculator comparing 2026 API pricing across OpenAI, Anthropic Claude, and Google Gemini with prompt caching and batch discounts.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcbase.com/" },
+          { "@type": "ListItem", "position": 2, "name": "AI Token Cost Calculator", "item": "https://calcbase.com/ai-token-cost-calculator/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How many characters or words are in 1 AI token?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For English text, 1 token is approximately 4 characters or 0.75 words. 1,000 tokens equals roughly 750 words."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does prompt caching save on LLM API costs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Prompt caching typically reduces input token costs by 80% to 95% on repeated system prompts, RAG documents, and few-shot examples across OpenAI, Anthropic, and Gemini."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When should I use the Batch API?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the asynchronous Batch API for non-real-time workloads such as overnight evaluations, document classification, or bulk summarization to cut both input and output token costs by 50%."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to calculator</a>
+    <div class="top-strip">
+    <div class="top-strip-inner">
+      <span>100% Client-Side Math · Zero Data Leaves Your Browser</span>
+      <span>Updated for 2026 · <a href="/about/">Formula Methodology</a></span>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs><linearGradient id="cl-g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#047857"/></linearGradient></defs>
+          <rect width="64" height="64" rx="16" fill="url(#cl-g)"/>
+          <rect x="14" y="14" width="36" height="36" rx="8" stroke="#fff" stroke-width="3.5" stroke-opacity="0.92"/>
+          <path d="M22 25h20M22 33h10M22 41h10" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+          <rect x="37" y="31" width="6" height="12" rx="2" fill="#34d399"/>
+        </svg>
+        CalcBase <span class="brand-tag">2026</span>
+      </a>
+      <nav id="primary-nav" class="nav-links" aria-label="Primary">
+        <a href="/mortgage-loan-calculator/">Mortgage</a>
+        <a href="/salary-hourly-converter/">Salary</a>
+        <a href="/freelance-tax-calculator/">1099 Tax</a>
+        <a href="/compound-interest-fire-calculator/">FIRE</a>
+        <a href="/solar-roi-calculator/">Solar</a>
+        <a href="/ai-token-cost-calculator/" class="active">AI Token</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">🌙 Dark</button>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>/</span> <span>AI Token Cost Calculator</span>
+    </nav>
+
+    <section class="page-hero">
+      <h1>AI Token &amp; LLM API Cost Calculator (2026)</h1>
+      <p class="subtitle">Forecast exact per-request, monthly, and annual API spend across OpenAI, Anthropic Claude, and Google Gemini—including prompt caching and 50% Batch API discounts.</p>
+      <div class="trust-badges">
+        <span class="trust-badge">✓ 2026 Rate Card</span>
+        <span class="trust-badge">✓ Prompt Caching &amp; Batch</span>
+        <span class="trust-badge">✓ Live Text Tokenizer</span>
+        <span class="trust-badge">✓ Instant Side-by-Side Comparison</span>
+      </div>
+    </section>
+
+    <div class="calc-layout">
+      <section class="card" aria-label="Calculator Inputs">
+        <div class="card-header">
+          <h2 class="card-title">Workload &amp; Model Parameters</h2>
+          <button type="button" class="btn" id="reset-btn">Reset</button>
+        </div>
+
+        <div class="preset-bar" aria-label="Scenario Presets">
+          <button type="button" class="preset-btn" data-preset="rag">RAG Support Bot (4k in · 400 out)</button>
+          <button type="button" class="preset-btn" data-preset="coding">Coding Agent (12k in · 1.5k out)</button>
+          <button type="button" class="preset-btn" data-preset="batch">Nightly Batch Eval (50% off)</button>
+        </div>
+
+        <div class="form-grid">
+          <div class="field full">
+            <label for="model-select">Primary LLM Model <span class="hint">Pay-as-you-go per 1M tokens</span></label>
+            <select id="model-select"></select>
+          </div>
+
+          <div class="field">
+            <label for="input-tokens">Input Tokens / Request <span class="hint" id="input-words-hint">~1,500 words</span></label>
+            <input type="number" id="input-tokens" min="0" step="100" value="2000">
+            <input type="range" id="input-tokens-range" min="100" max="100000" step="100" value="2000" aria-label="Input tokens slider">
+          </div>
+
+          <div class="field">
+            <label for="output-tokens">Output Tokens / Request <span class="hint" id="output-words-hint">~375 words</span></label>
+            <input type="number" id="output-tokens" min="0" step="50" value="500">
+            <input type="range" id="output-tokens-range" min="50" max="16000" step="50" value="500" aria-label="Output tokens slider">
+          </div>
+
+          <div class="field">
+            <label for="requests-day">Requests per Day <span class="hint" id="req-month-hint">30,000 / mo</span></label>
+            <input type="number" id="requests-day" min="1" step="10" value="1000">
+            <input type="range" id="requests-day-range" min="10" max="50000" step="10" value="1000" aria-label="Requests per day slider">
+          </div>
+
+          <div class="field">
+            <label for="cache-rate">Cached Input Share <span class="hint" id="cache-pct-label">0%</span></label>
+            <input type="number" id="cache-rate" min="0" max="100" step="5" value="0">
+            <input type="range" id="cache-rate-range" min="0" max="100" step="5" value="0" aria-label="Cached input share slider">
+          </div>
+
+          <div class="field full">
+            <div class="toggle-row">
+              <div>
+                <strong>Use Asynchronous Batch API (50% Off)</strong>
+                <div class="hint">Applies 50% discount to non-real-time batch jobs where supported</div>
+              </div>
+              <input type="checkbox" id="batch-toggle" style="width:20px;height:20px;cursor:pointer;">
+            </div>
+          </div>
+
+          <div class="field full">
+            <label for="prompt-tester">Live Prompt Token Estimator <span class="hint">Paste text to count tokens (~4 chars/token)</span></label>
+            <textarea id="prompt-tester" rows="3" placeholder="Paste your system prompt or sample user message here to estimate token count..."></textarea>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:0.84rem;color:var(--text-muted);">
+              <span id="tester-stats" class="tnum">0 chars · 0 words · ~0 tokens</span>
+              <button type="button" class="btn" id="apply-tokens-btn">Use as Input Tokens</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="share-btn">🔗 Copy Share Link</button>
+          <button type="button" class="btn" id="export-csv-btn">⬇ Export Comparison CSV</button>
+          <button type="button" class="btn" onclick="window.print()">🖨 Print / PDF</button>
+        </div>
+      </section>
+
+      <aside class="results-sticky" aria-label="Calculation Results">
+        <div class="kpi-hero">
+          <div class="kpi-label">Estimated Monthly API Cost</div>
+          <div class="kpi-value tnum" id="res-monthly">$0.00</div>
+          <div class="kpi-sub tnum" id="res-subtitle">Annualized: $0.00 / yr</div>
+
+          <div class="kpi-grid">
+            <div class="kpi-mini">
+              <div class="label">Cost / Request</div>
+              <div class="val tnum" id="res-per-req">$0.0000</div>
+            </div>
+            <div class="kpi-mini">
+              <div class="label">Cost / 1K Requests</div>
+              <div class="val tnum" id="res-per-1k">$0.00</div>
+            </div>
+            <div class="kpi-mini">
+              <div class="label">Monthly Input Tokens</div>
+              <div class="val tnum" id="res-in-tokens">0M</div>
+            </div>
+            <div class="kpi-mini">
+              <div class="label">Monthly Output Tokens</div>
+              <div class="val tnum" id="res-out-tokens">0M</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom:12px;">Cost Breakdown</h3>
+          <div class="stacked-bar" aria-hidden="true">
+            <div id="bar-in" class="bar-seg" style="background:#2563eb;width:40%;"></div>
+            <div id="bar-cache" class="bar-seg" style="background:#059669;width:0%;"></div>
+            <div id="bar-out" class="bar-seg" style="background:#f59e0b;width:60%;"></div>
+          </div>
+          <ul class="breakdown-list">
+            <li><span>Standard Input Cost</span><strong class="tnum" id="bk-in">$0.00</strong></li>
+            <li><span>Cached Input Cost</span><strong class="tnum" id="bk-cache">$0.00</strong></li>
+            <li><span>Output Cost</span><strong class="tnum" id="bk-out">$0.00</strong></li>
+            <li><span>Savings vs. Uncached Sync</span><strong class="tnum" style="color:var(--success);" id="bk-savings">$0.00</strong></li>
+          </ul>
+        </div>
+
+        <!-- SWAP FOR ADSENSE / MEDIAVINE 300x250 -->
+        <a href="/saas-unit-economics-calculator/" class="ad-slot ad-slot-rect house-ad" aria-label="Model Your AI Product Margins">
+          <span class="house-ad-badge">Recommended Tool</span>
+          <h4>Model Your AI Product Margins</h4>
+          <p>Plug your LLM API costs into our SaaS Unit Economics Calculator to check LTV:CAC and gross margin.</p>
+          <span class="house-ad-cta">Open SaaS Calculator →</span>
+        </a>
+
+        <div class="source-note">
+          <strong>2026 Rate Card Verification:</strong> Pricing reflects standard pay-as-you-go rates per 1M tokens published by OpenAI, Anthropic, and Google. Regional data-residency uplifts (+10%) or web-search grounding fees are excluded.
+        </div>
+      </aside>
+    </div>
+
+    <section class="card" style="margin-top:28px;">
+      <div class="card-header">
+        <h2 class="card-title">Side-by-Side 2026 Model Cost Comparison</h2>
+        <span class="hint">Sorted from lowest to highest monthly cost for your exact workload</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Provider</th>
+              <th>Input / 1M</th>
+              <th>Output / 1M</th>
+              <th>Monthly Cost</th>
+              <th>Annual Cost</th>
+            </tr>
+          </thead>
+          <tbody id="comparison-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SWAP FOR ADSENSE / MEDIAVINE 728x90 -->
+    <a href="/freelance-tax-calculator/" class="ad-slot ad-slot-banner house-ad house-ad-banner" aria-label="Building on 1099 or Consulting Income?">
+      <div>
+        <span class="house-ad-badge" style="margin-bottom:4px;display:inline-block;">For Independent Developers</span>
+        <h4 style="margin:2px 0 4px;">Building on 1099 or Consulting Income?</h4>
+        <p>Estimate your 2026 IRS federal brackets, 15.3% self-employment tax, and quarterly due dates.</p>
+      </div>
+      <span class="house-ad-cta">Calculate 2026 Taxes →</span>
+    </a>
+
+    <section class="editorial">
+      <article>
+        <h2>How AI Token Pricing Works in 2026</h2>
+        <p>Large Language Model (LLM) providers bill API usage by the <strong>token</strong>—sub-word chunks where 1,000 tokens roughly equals 750 English words. Almost every provider charges 3× to 5× more for <em>output tokens</em> (text generated by the model) than for <em>input tokens</em> (your prompt, system instructions, and retrieved context).</p>
+
+        <div class="formula-box">
+          Monthly Cost = (Requests/Month × [(Uncached_In × Price_In) + (Cached_In × Price_Cache) + (Out × Price_Out)] / 1,000,000) × Batch_Multiplier
+        </div>
+
+        <h3>3 Proven Ways to Cut LLM API Bills by 50%–90%</h3>
+        <ul>
+          <li><strong>Enable Prompt Caching:</strong> If your app sends a 4,000-token system prompt or RAG knowledge base on every call, caching slashes repeated input token costs by 80%–95%.</li>
+          <li><strong>Route Simple Tasks to Mini / Flash Models:</strong> Use flagship reasoning models (GPT-6.2 Astra, Claude Fable 5.2, Gemini 4 Argon) only for complex synthesis, and route classification or extraction to GPT-6 Luna, Claude Haiku 5.5, or Gemini 3.5 Flash-Lite.</li>
+          <li><strong>Use the Batch API for Offline Jobs:</strong> Overnight evaluations, embeddings, and bulk summaries qualify for a flat 50% discount on both input and output tokens.</li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>How many characters or words are in 1 AI token?</summary>
+            <p>In English, 1 token averages ~4 characters or ~0.75 words. Code and non-English languages typically use slightly more tokens per word.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does Gemini output pricing include thinking tokens?</summary>
+            <p>Yes. For reasoning-capable Gemini models, internal thinking tokens are billed at the standard output token rate.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Are these 2026 API prices accurate?</summary>
+            <p>Rates reflect standard 2026 pay-as-you-go pricing per 1 million tokens. Enterprise volume commitments or regional data-residency uplifts (+10%) may vary.</p>
+          </details>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+<div class="footer-inner">
+      <div><a class="brand" href="/" style="margin-bottom:10px;">
+        <svg class="brand-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true" style="width:28px;height:28px;">
+          <defs><linearGradient id="cl-gf" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#047857"/></linearGradient></defs>
+          <rect width="64" height="64" rx="16" fill="url(#cl-gf)"/>
+          <rect x="14" y="14" width="36" height="36" rx="8" stroke="#fff" stroke-width="3.5" stroke-opacity="0.92"/>
+          <path d="M22 25h20M22 33h10M22 41h10" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+          <rect x="37" y="31" width="6" height="12" rx="2" fill="#34d399"/>
+        </svg>
+        CalcBase
+      </a><p>Independent, client-side financial, tax, clean-energy, and AI cost calculators engineered for speed and transparency.</p></div>
+      <div>
+                <h4>Calculators</h4>
+        <ul>
+          <li><a href="/mortgage-loan-calculator/">Mortgage &amp; Loan Calculator</a></li>
+          <li><a href="/salary-hourly-converter/">Salary &amp; Hourly Converter</a></li>
+          <li><a href="/debt-payoff-calculator/">Debt Payoff Calculator</a></li>
+          <li><a href="/freelance-tax-calculator/">Freelance Tax Calculator</a></li>
+          <li><a href="/compound-interest-fire-calculator/">Compound Interest &amp; FIRE</a></li>
+          <li><a href="/calorie-macro-calculator/">Calorie &amp; Macro Planner</a></li>
+          <li><a href="/solar-roi-calculator/">Solar ROI Calculator</a></li>
+          <li><a href="/ai-token-cost-calculator/">AI Token Cost Calculator</a></li>
+          <li><a href="/saas-unit-economics-calculator/">SaaS Unit Economics</a></li>
+          <li><a href="/adsense-mediavine-rpm-calculator/">AdSense &amp; Mediavine RPM</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Standards</h4>
+        <ul>
+          <li><a href="/about/">About &amp; Methodology</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal &amp; Support</h4>
+        <ul>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/contact/">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-disclaimer">
+      <strong>Disclaimer:</strong> API cost estimates are for budgeting and informational purposes only. Actual provider invoices may vary based on exact tokenizer counts, context-length tiers, and optional add-ons.
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CalcBase. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script src="/assets/common.js"></script>
+  <script>
+    (function () {
+      const MODELS = [
+        { id: 'gpt-6.2-astra', name: 'GPT-6.2 Astra', provider: 'OpenAI', in: 10.00, cache: 0.50, out: 50.00, batch: true },
+        { id: 'gpt-6.2-sol', name: 'GPT-6.2 Sol', provider: 'OpenAI', in: 2.00, cache: 0.10, out: 10.00, batch: true },
+        { id: 'gpt-6.1-terra', name: 'GPT-6.1 Terra', provider: 'OpenAI', in: 1.00, cache: 0.05, out: 5.00, batch: true },
+        { id: 'gpt-6-luna', name: 'GPT-6 Luna', provider: 'OpenAI', in: 0.10, cache: 0.01, out: 0.50, batch: true },
+        { id: 'gpt-4o-mini', name: 'GPT-4o Mini (Legacy)', provider: 'OpenAI', in: 0.15, cache: 0.075, out: 0.60, batch: true },
+        { id: 'claude-fable-5.2', name: 'Claude Fable 5.2', provider: 'Anthropic', in: 10.00, cache: 0.25, out: 50.00, batch: true },
+        { id: 'claude-opus-5.5', name: 'Claude Opus 5.5', provider: 'Anthropic', in: 4.00, cache: 0.20, out: 20.00, batch: true },
+        { id: 'claude-sonnet-5.5', name: 'Claude Sonnet 5.5', provider: 'Anthropic', in: 2.00, cache: 0.10, out: 10.00, batch: true },
+        { id: 'claude-haiku-5.5', name: 'Claude Haiku 5.5', provider: 'Anthropic', in: 0.10, cache: 0.01, out: 0.50, batch: true },
+        { id: 'gemini-4-argon', name: 'Gemini 4 Argon', provider: 'Google', in: 3.00, cache: 0.10, out: 15.00, batch: true },
+        { id: 'gemini-3.1-pro', name: 'Gemini 3.1 Pro', provider: 'Google', in: 2.00, cache: 0.20, out: 12.00, batch: true },
+        { id: 'gemini-3.8-flash', name: 'Gemini 3.8 Flash', provider: 'Google', in: 0.75, cache: 0.075, out: 3.75, batch: true },
+        { id: 'gemini-3.5-flash-lite', name: 'Gemini 3.5 Flash-Lite', provider: 'Google', in: 0.30, cache: 0.03, out: 2.50, batch: true }
+      ];
+
+      const DEFAULTS = { model: 'claude-sonnet-5.5', inTok: 2000, outTok: 500, reqDay: 1000, cachePct: 0, batch: false };
+      let state = CalcUI.loadStateFromUrl(DEFAULTS);
+
+      const els = {
+        model: document.getElementById('model-select'),
+        inTok: document.getElementById('input-tokens'),
+        inRange: document.getElementById('input-tokens-range'),
+        outTok: document.getElementById('output-tokens'),
+        outRange: document.getElementById('output-tokens-range'),
+        reqDay: document.getElementById('requests-day'),
+        reqRange: document.getElementById('requests-day-range'),
+        cache: document.getElementById('cache-rate'),
+        cacheRange: document.getElementById('cache-rate-range'),
+        batch: document.getElementById('batch-toggle'),
+        tester: document.getElementById('prompt-tester'),
+        testerStats: document.getElementById('tester-stats')
+      };
+
+      MODELS.forEach((m) => {
+        const opt = document.createElement('option');
+        opt.value = m.id;
+        opt.textContent = `${m.provider} — ${m.name} ($${m.in}/1M in · $${m.out}/1M out)`;
+        els.model.appendChild(opt);
+      });
+
+      function applyStateToInputs() {
+        els.model.value = MODELS.some((m) => m.id === state.model) ? state.model : DEFAULTS.model;
+        els.inTok.value = state.inTok;
+        els.inRange.value = Math.min(100000, state.inTok);
+        els.outTok.value = state.outTok;
+        els.outRange.value = Math.min(16000, state.outTok);
+        els.reqDay.value = state.reqDay;
+        els.reqRange.value = Math.min(50000, state.reqDay);
+        els.cache.value = state.cachePct;
+        els.cacheRange.value = state.cachePct;
+        els.batch.checked = state.batch;
+      }
+
+      function calcForModel(m, s) {
+        const reqMo = s.reqDay * 30;
+        const cacheFrac = Math.min(100, Math.max(0, s.cachePct)) / 100;
+        const uncachedIn = s.inTok * (1 - cacheFrac);
+        const cachedIn = s.inTok * cacheFrac;
+        const mult = s.batch && m.batch ? 0.5 : 1;
+
+        const inCost = (reqMo * uncachedIn / 1e6) * m.in * mult;
+        const cacheCost = (reqMo * cachedIn / 1e6) * m.cache * mult;
+        const outCost = (reqMo * s.outTok / 1e6) * m.out * mult;
+        const total = inCost + cacheCost + outCost;
+        const uncachedSync = (reqMo * s.inTok / 1e6) * m.in + (reqMo * s.outTok / 1e6) * m.out;
+        return { inCost, cacheCost, outCost, total, savings: Math.max(0, uncachedSync - total), reqMo };
+      }
+
+      let latestRows = [];
+      function render() {
+        const activeModel = MODELS.find((m) => m.id === state.model) || MODELS[0];
+        const r = calcForModel(activeModel, state);
+
+        document.getElementById('input-words-hint').textContent = `~${CalcUI.fmtNum(state.inTok * 0.75)} words`;
+        document.getElementById('output-words-hint').textContent = `~${CalcUI.fmtNum(state.outTok * 0.75)} words`;
+        document.getElementById('req-month-hint').textContent = `${CalcUI.fmtNum(r.reqMo)} / mo`;
+        document.getElementById('cache-pct-label').textContent = `${state.cachePct}%`;
+
+        document.getElementById('res-monthly').textContent = CalcUI.fmtCurrency(r.total, 2);
+        document.getElementById('res-subtitle').textContent = `Annualized: ${CalcUI.fmtCurrency(r.total * 12, 2)} / yr`;
+        document.getElementById('res-per-req').textContent = CalcUI.fmtCurrency(r.total / r.reqMo, 4);
+        document.getElementById('res-per-1k').textContent = CalcUI.fmtCurrency((r.total / r.reqMo) * 1000, 2);
+        document.getElementById('res-in-tokens').textContent = `${((r.reqMo * state.inTok) / 1e6).toFixed(2)}M`;
+        document.getElementById('res-out-tokens').textContent = `${((r.reqMo * state.outTok) / 1e6).toFixed(2)}M`;
+
+        document.getElementById('bk-in').textContent = CalcUI.fmtCurrency(r.inCost, 2);
+        document.getElementById('bk-cache').textContent = CalcUI.fmtCurrency(r.cacheCost, 2);
+        document.getElementById('bk-out').textContent = CalcUI.fmtCurrency(r.outCost, 2);
+        document.getElementById('bk-savings').textContent = CalcUI.fmtCurrency(r.savings, 2);
+
+        const denom = r.total || 1;
+        document.getElementById('bar-in').style.width = `${(r.inCost / denom) * 100}%`;
+        document.getElementById('bar-cache').style.width = `${(r.cacheCost / denom) * 100}%`;
+        document.getElementById('bar-out').style.width = `${(r.outCost / denom) * 100}%`;
+
+        // Comparison table
+        const tbody = document.getElementById('comparison-body');
+        const ranked = MODELS.map((m) => ({ m, res: calcForModel(m, state) })).sort((a, b) => a.res.total - b.res.total);
+        latestRows = [['Model', 'Provider', 'Input/1M', 'Output/1M', 'Monthly Cost', 'Annual Cost']];
+        tbody.innerHTML = ranked
+          .map(({ m, res }) => {
+            const isActive = m.id === activeModel.id;
+            latestRows.push([m.name, m.provider, m.in, m.out, res.total.toFixed(2), (res.total * 12).toFixed(2)]);
+            return `<tr style="${isActive ? 'background:var(--primary-soft);font-weight:600;' : ''}">
+              <td>${m.name}${isActive ? ' ★' : ''}</td>
+              <td>${m.provider}</td>
+              <td class="tnum">$${m.in.toFixed(2)}</td>
+              <td class="tnum">$${m.out.toFixed(2)}</td>
+              <td class="tnum">${CalcUI.fmtCurrency(res.total, 2)}</td>
+              <td class="tnum">${CalcUI.fmtCurrency(res.total * 12, 2)}</td>
+            </tr>`;
+          })
+          .join('');
+
+        CalcUI.syncStateToUrl(state);
+      }
+
+      function bindPair(numEl, rangeEl, key) {
+        const update = (val) => {
+          state[key] = Math.max(0, parseFloat(val) || 0);
+          numEl.value = state[key];
+          if (rangeEl) rangeEl.value = state[key];
+          render();
+        };
+        numEl.addEventListener('input', () => update(numEl.value));
+        rangeEl?.addEventListener('input', () => update(rangeEl.value));
+      }
+
+      bindPair(els.inTok, els.inRange, 'inTok');
+      bindPair(els.outTok, els.outRange, 'outTok');
+      bindPair(els.reqDay, els.reqRange, 'reqDay');
+      bindPair(els.cache, els.cacheRange, 'cachePct');
+
+      els.model.addEventListener('change', () => { state.model = els.model.value; render(); });
+      els.batch.addEventListener('change', () => { state.batch = els.batch.checked; render(); });
+
+      let estimatedTokens = 0;
+      els.tester.addEventListener('input', () => {
+        const txt = els.tester.value;
+        const chars = txt.length;
+        const words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+        estimatedTokens = Math.ceil(chars / 4);
+        els.testerStats.textContent = `${chars} chars · ${words} words · ~${estimatedTokens} tokens`;
+      });
+
+      document.getElementById('apply-tokens-btn').addEventListener('click', () => {
+        if (estimatedTokens > 0) {
+          state.inTok = estimatedTokens;
+          applyStateToInputs();
+          render();
+          CalcUI.toast(`Applied ${estimatedTokens} input tokens`);
+        }
+      });
+
+      document.getElementById('reset-btn').addEventListener('click', () => {
+        state = { ...DEFAULTS };
+        applyStateToInputs();
+        render();
+      });
+
+      const PRESETS = {
+        rag: { model: 'claude-sonnet-5.5', inTok: 4000, outTok: 400, reqDay: 2500, cachePct: 75, batch: false },
+        coding: { model: 'gpt-6.2-sol', inTok: 12000, outTok: 1500, reqDay: 500, cachePct: 60, batch: false },
+        batch: { model: 'gemini-3.8-flash', inTok: 3000, outTok: 300, reqDay: 10000, cachePct: 0, batch: true }
+      };
+      document.querySelectorAll('[data-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state = { ...state, ...PRESETS[btn.dataset.preset] };
+          applyStateToInputs();
+          render();
+        });
+      });
+
+      document.getElementById('share-btn').addEventListener('click', () => CalcUI.copyShareUrl());
+      document.getElementById('export-csv-btn').addEventListener('click', () => CalcUI.downloadCSV('ai-token-cost-comparison.csv', latestRows));
+
+      applyStateToInputs();
+      render();
+    })();
+  </script>
+</body>
+</html>

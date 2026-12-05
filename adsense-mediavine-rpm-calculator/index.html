@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AdSense vs. Mediavine Journey RPM &amp; Revenue Calculator (2026)</title>
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="keywords" content="adsense revenue calculator, mediavine journey rpm calculator, website ad revenue estimator, blog rpm calculator, tier 1 traffic rpm calculator, publisher ad earnings calculator">
+  <meta name="description" content="Estimate monthly and annual display ad revenue for Google AdSense and Journey by Mediavine. Model Tier-1 traffic share, niche RPM multipliers, and Q4 seasonality.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://calcbase.com/adsense-mediavine-rpm-calculator/">
+  <meta property="og:title" content="AdSense vs. Mediavine Journey RPM Calculator (2026)">
+  <meta property="og:description" content="See how much your niche website can earn with Google AdSense vs. Mediavine Journey header bidding.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://calcbase.com/adsense-mediavine-rpm-calculator/">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "AdSense & Mediavine RPM Revenue Calculator",
+        "url": "https://calcbase.com/adsense-mediavine-rpm-calculator/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "description": "Compare estimated publisher ad revenue between Google AdSense and Mediavine Journey based on monthly sessions, Tier-1 geo share, niche, and seasonality.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcbase.com/" },
+          { "@type": "ListItem", "position": 2, "name": "AdSense & Mediavine RPM Calculator", "item": "https://calcbase.com/adsense-mediavine-rpm-calculator/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to calculator</a>
+    <div class="top-strip">
+    <div class="top-strip-inner">
+      <span>100% Client-Side Math · Zero Data Leaves Your Browser</span>
+      <span>Updated for 2026 · <a href="/about/">Formula Methodology</a></span>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs><linearGradient id="cl-g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#047857"/></linearGradient></defs>
+          <rect width="64" height="64" rx="16" fill="url(#cl-g)"/>
+          <rect x="14" y="14" width="36" height="36" rx="8" stroke="#fff" stroke-width="3.5" stroke-opacity="0.92"/>
+          <path d="M22 25h20M22 33h10M22 41h10" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+          <rect x="37" y="31" width="6" height="12" rx="2" fill="#34d399"/>
+        </svg>
+        CalcBase <span class="brand-tag">2026</span>
+      </a>
+      <nav id="primary-nav" class="nav-links" aria-label="Primary">
+        <a href="/mortgage-loan-calculator/">Mortgage</a>
+        <a href="/salary-hourly-converter/">Salary</a>
+        <a href="/freelance-tax-calculator/">1099 Tax</a>
+        <a href="/compound-interest-fire-calculator/">FIRE</a>
+        <a href="/solar-roi-calculator/">Solar</a>
+        <a href="/ai-token-cost-calculator/">AI Token</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">🌙 Dark</button>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>/</span> <span>AdSense &amp; Mediavine RPM Calculator</span>
+    </nav>
+
+    <section class="page-hero">
+      <h1>AdSense vs. Mediavine Journey RPM Calculator (2026)</h1>
+      <p class="subtitle">Forecast your static site or blog display ad earnings by traffic volume, Tier-1 country mix, niche RPM, and seasonal advertiser demand.</p>
+      <div class="trust-badges">
+        <span class="trust-badge">✓ Tier-1 Geo Multiplier</span>
+        <span class="trust-badge">✓ Header Bidding Uplift</span>
+        <span class="trust-badge">✓ Journey Eligibility Check</span>
+      </div>
+    </section>
+
+    <div class="calc-layout">
+      <section class="card" aria-label="Traffic & Niche Inputs">
+        <div class="card-header">
+          <h2 class="card-title">Traffic &amp; Niche Profile</h2>
+          <button type="button" class="btn" id="reset-btn">Reset</button>
+        </div>
+
+        <div class="preset-bar" aria-label="Scenario Presets">
+          <button type="button" class="preset-btn" data-preset="starter">New Niche Site (6k/mo)</button>
+          <button type="button" class="preset-btn" data-preset="growing">Growing Finance Site (35k/mo)</button>
+          <button type="button" class="preset-btn" data-preset="q4">Q4 Peak Traffic (100k/mo)</button>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="sessions">Monthly Sessions</label>
+            <input type="number" id="sessions" min="500" step="500" value="25000">
+            <input type="range" id="sessions-range" min="1000" max="250000" step="1000" value="25000" aria-label="Monthly sessions slider">
+          </div>
+
+          <div class="field">
+            <label for="pages-per-session">Pages / Session</label>
+            <input type="number" id="pages-per-session" min="1.0" max="6.0" step="0.1" value="1.5">
+          </div>
+
+          <div class="field full">
+            <label for="niche">Website Niche / Vertical</label>
+            <select id="niche">
+              <option value="finance">Personal Finance, Tax &amp; Insurance (Highest RPM)</option>
+              <option value="solar">Home Improvement, Solar &amp; Energy</option>
+              <option value="tech">AI, SaaS &amp; Developer Tools</option>
+              <option value="health">Health, Fitness &amp; Nutrition</option>
+              <option value="lifestyle">General Lifestyle, Food &amp; Travel</option>
+              <option value="gaming">Gaming &amp; Entertainment (Lower RPM)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="tier1-pct">Tier-1 Traffic Share <span class="hint" id="tier1-hint">75% (US/UK/CA/AU)</span></label>
+            <input type="number" id="tier1-pct" min="0" max="100" step="5" value="75">
+            <input type="range" id="tier1-range" min="0" max="100" step="5" value="75" aria-label="Tier-1 traffic slider">
+          </div>
+
+          <div class="field">
+            <label for="season">Seasonality Quarter</label>
+            <select id="season">
+              <option value="0.75">Q1 (Jan–Mar · Post-Holiday Dip)</option>
+              <option value="1.00" selected>Q2 / Q3 (Baseline Average)</option>
+              <option value="1.35">Q4 (Oct–Dec · Peak Holiday Spend)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="share-btn">🔗 Copy Share Link</button>
+          <button type="button" class="btn" onclick="window.print()">🖨 Print / PDF</button>
+        </div>
+      </section>
+
+      <aside class="results-sticky" aria-label="Revenue Results">
+        <div class="kpi-hero">
+          <div class="kpi-label">Est. Mediavine Journey Monthly Revenue</div>
+          <div class="kpi-value tnum" id="res-journey">$0</div>
+          <div class="kpi-sub tnum" id="res-sub">Annualized: $0 / yr · Session RPM: $0.00</div>
+
+          <div class="kpi-grid">
+            <div class="kpi-mini">
+              <div class="label">Google AdSense Est.</div>
+              <div class="val tnum" id="res-adsense">$0/mo</div>
+            </div>
+            <div class="kpi-mini">
+              <div class="label">Header Bidding Uplift</div>
+              <div class="val tnum" style="color:var(--success);" id="res-uplift">+0%</div>
+            </div>
+            <div class="kpi-mini">
+              <div class="label">Monthly Pageviews</div>
+              <div class="val tnum" id="res-pvs">0</div>
+            </div>
+            <div class="kpi-mini">
+              <div class="label">Journey Eligibility</div>
+              <div class="val tnum" id="res-eligible">Check</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom:10px;">12-Month Projection</h3>
+          <ul class="breakdown-list">
+            <li><span>Google AdSense (Annual)</span><strong class="tnum" id="bk-ads-yr">$0</strong></li>
+            <li><span>Mediavine Journey (Annual)</span><strong class="tnum" style="color:var(--success);" id="bk-jrn-yr">$0</strong></li>
+            <li><span>Tier-1 Monthly Sessions</span><strong class="tnum" id="bk-t1-sess">0</strong></li>
+          </ul>
+        </div>
+
+        <!-- SWAP FOR ADSENSE / MEDIAVINE 300x250 -->
+        <a href="/solar-roi-calculator/" class="ad-slot ad-slot-rect house-ad" aria-label="See a High-RPM Calculator in Action">
+          <span class="house-ad-badge">High-RPM Niche Example</span>
+          <h4>See a High-RPM Calculator in Action</h4>
+          <p>Explore our Solar ROI Calculator—built with Zero-CLS layout, 25-year charts, and full schema markup.</p>
+          <span class="house-ad-cta">View Solar Calculator →</span>
+        </a>
+      </aside>
+    </div>
+
+    <!-- SWAP FOR ADSENSE / MEDIAVINE 728x90 -->
+    <a href="/compound-interest-fire-calculator/" class="ad-slot ad-slot-banner house-ad house-ad-banner" aria-label="Compound Your Website Cashflow Toward FIRE">
+      <div>
+        <span class="house-ad-badge" style="margin-bottom:4px;display:inline-block;">Reinvest Ad Profits</span>
+        <h4 style="margin:2px 0 4px;">Compound Your Website Cashflow Toward FIRE</h4>
+        <p>See how reinvesting monthly ad revenue compounds over 10–25 years in inflation-adjusted dollars.</p>
+      </div>
+      <span class="house-ad-cta">Open FIRE Calculator →</span>
+    </a>
+
+    <section class="editorial">
+      <article>
+        <h2>Why High-Intent Calculator Sites Earn 3×–5× Higher RPMs</h2>
+        <p>Advertisers bid aggressively on commercial intent. A visitor using a <em>Freelance Tax Calculator</em> or <em>Solar ROI Calculator</em> is actively evaluating financial services, software, or high-ticket home upgrades—driving much higher CPMs than general entertainment blogs.</p>
+        <h3>AdSense vs. Journey by Mediavine</h3>
+        <ul>
+          <li><strong>Google AdSense:</strong> No minimum traffic requirement, instant setup on static HTML sites, single-auction demand.</li>
+          <li><strong>Journey by Mediavine:</strong> Requires ~5,000+ monthly sessions from Tier-1 regions (US, UK, CA, AU, DE, FR, NL) and 4+ months domain age, but unlocks multi-partner header bidding that typically multiplies RPMs by 2.5×–4×.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+
+
+  
+
+  <footer class="site-footer">
+<div class="footer-inner">
+      <div><a class="brand" href="/" style="margin-bottom:10px;">
+        <svg class="brand-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true" style="width:28px;height:28px;">
+          <defs><linearGradient id="cl-gf" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#047857"/></linearGradient></defs>
+          <rect width="64" height="64" rx="16" fill="url(#cl-gf)"/>
+          <rect x="14" y="14" width="36" height="36" rx="8" stroke="#fff" stroke-width="3.5" stroke-opacity="0.92"/>
+          <path d="M22 25h20M22 33h10M22 41h10" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+          <rect x="37" y="31" width="6" height="12" rx="2" fill="#34d399"/>
+        </svg>
+        CalcBase
+      </a><p>Independent, client-side financial, tax, clean-energy, and AI cost calculators engineered for speed and transparency.</p></div>
+      <div>
+                <h4>Calculators</h4>
+        <ul>
+          <li><a href="/mortgage-loan-calculator/">Mortgage &amp; Loan Calculator</a></li>
+          <li><a href="/salary-hourly-converter/">Salary &amp; Hourly Converter</a></li>
+          <li><a href="/debt-payoff-calculator/">Debt Payoff Calculator</a></li>
+          <li><a href="/freelance-tax-calculator/">Freelance Tax Calculator</a></li>
+          <li><a href="/compound-interest-fire-calculator/">Compound Interest &amp; FIRE</a></li>
+          <li><a href="/calorie-macro-calculator/">Calorie &amp; Macro Planner</a></li>
+          <li><a href="/solar-roi-calculator/">Solar ROI Calculator</a></li>
+          <li><a href="/ai-token-cost-calculator/">AI Token Cost Calculator</a></li>
+          <li><a href="/saas-unit-economics-calculator/">SaaS Unit Economics</a></li>
+          <li><a href="/adsense-mediavine-rpm-calculator/">AdSense &amp; Mediavine RPM</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Standards</h4>
+        <ul>
+          <li><a href="/about/">About &amp; Methodology</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal &amp; Support</h4>
+        <ul>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/contact/">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-disclaimer">
+      <strong>Revenue Estimate Disclaimer:</strong> Display ad RPMs vary widely based on advertiser demand, ad viewability, layout, user intent, and ad-blocker rates. These projections are industry benchmarks, not guaranteed payouts.
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CalcBase. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script src="/assets/common.js"></script>
+  <script>
+    (function () {
+      const NICHE_BASE_RPM = {
+        finance: { ads: 11.5, journey: 38.0 },
+        solar: { ads: 9.5, journey: 32.0 },
+        tech: { ads: 7.5, journey: 26.0 },
+        health: { ads: 6.0, journey: 22.0 },
+        lifestyle: { ads: 4.5, journey: 18.0 },
+        gaming: { ads: 2.2, journey: 8.5 }
+      };
+      const DEFAULTS = { sess: 25000, pps: 1.5, niche: 'finance', t1: 75, season: 1.0 };
+      let state = CalcUI.loadStateFromUrl(DEFAULTS);
+
+      const els = {
+        sess: document.getElementById('sessions'),
+        sessR: document.getElementById('sessions-range'),
+        pps: document.getElementById('pages-per-session'),
+        niche: document.getElementById('niche'),
+        t1: document.getElementById('tier1-pct'),
+        t1R: document.getElementById('tier1-range'),
+        season: document.getElementById('season')
+      };
+
+      function applyInputs() {
+        els.sess.value = state.sess; els.sessR.value = Math.min(250000, state.sess);
+        els.pps.value = state.pps;
+        els.niche.value = NICHE_BASE_RPM[state.niche] ? state.niche : 'finance';
+        els.t1.value = state.t1; els.t1R.value = state.t1;
+        els.season.value = state.season.toFixed(2);
+      }
+
+      function render() {
+        const rates = NICHE_BASE_RPM[state.niche] || NICHE_BASE_RPM.finance;
+        const t1Frac = Math.min(100, Math.max(0, state.t1)) / 100;
+        const geoMult = 0.25 + 0.95 * t1Frac;
+        const pvsMult = 1 + Math.max(0, state.pps - 1.3) * 0.25;
+
+        const adsRpm = rates.ads * geoMult * state.season * pvsMult;
+        const jrnRpm = rates.journey * geoMult * state.season * pvsMult;
+
+        const adsMo = (state.sess / 1000) * adsRpm;
+        const jrnMo = (state.sess / 1000) * jrnRpm;
+        const t1Sess = Math.round(state.sess * t1Frac);
+        const eligible = t1Sess >= 5000;
+
+        document.getElementById('tier1-hint').textContent = `${state.t1}% (US/UK/CA/AU)`;
+        document.getElementById('res-journey').textContent = CalcUI.fmtCurrency(jrnMo);
+        document.getElementById('res-sub').textContent = `Annualized: ${CalcUI.fmtCurrency(jrnMo * 12)} / yr · Session RPM: $${jrnRpm.toFixed(2)}`;
+        document.getElementById('res-adsense').textContent = `${CalcUI.fmtCurrency(adsMo)}/mo`;
+        document.getElementById('res-uplift').textContent = `+${Math.round(((jrnRpm - adsRpm) / adsRpm) * 100)}%`;
+        document.getElementById('res-pvs').textContent = CalcUI.fmtNum(state.sess * state.pps);
+        const elBadge = document.getElementById('res-eligible');
+        elBadge.textContent = eligible ? 'Eligible (5k+)' : 'Grow Tier-1';
+        elBadge.style.color = eligible ? 'var(--success)' : 'var(--warning)';
+
+        document.getElementById('bk-ads-yr').textContent = CalcUI.fmtCurrency(adsMo * 12);
+        document.getElementById('bk-jrn-yr').textContent = CalcUI.fmtCurrency(jrnMo * 12);
+        document.getElementById('bk-t1-sess').textContent = CalcUI.fmtNum(t1Sess);
+
+        CalcUI.syncStateToUrl(state);
+      }
+
+      function bindPair(numEl, rangeEl, key) {
+        const update = (v) => {
+          state[key] = Math.max(0, parseFloat(v) || 0);
+          numEl.value = state[key];
+          if (rangeEl) rangeEl.value = state[key];
+          render();
+        };
+        numEl.addEventListener('input', () => update(numEl.value));
+        rangeEl?.addEventListener('input', () => update(rangeEl.value));
+      }
+
+      bindPair(els.sess, els.sessR, 'sess');
+      bindPair(els.pps, null, 'pps');
+      bindPair(els.t1, els.t1R, 't1');
+      els.niche.addEventListener('change', () => { state.niche = els.niche.value; render(); });
+      els.season.addEventListener('change', () => { state.season = parseFloat(els.season.value) || 1.0; render(); });
+
+      document.getElementById('reset-btn').addEventListener('click', () => { state = { ...DEFAULTS }; applyInputs(); render(); });
+
+      const PRESETS = {
+        starter: { sess: 6000, pps: 1.4, niche: 'tech', t1: 85, season: 1.0 },
+        growing: { sess: 35000, pps: 1.6, niche: 'finance', t1: 80, season: 1.0 },
+        q4: { sess: 100000, pps: 1.7, niche: 'solar', t1: 85, season: 1.35 }
+      };
+      document.querySelectorAll('[data-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state = { ...state, ...PRESETS[btn.dataset.preset] };
+          applyInputs();
+          render();
+        });
+      });
+      document.getElementById('share-btn').addEventListener('click', () => CalcUI.copyShareUrl());
+
+      applyInputs();
+      render();
+    })();
+  </script>
+</body>
+</html>

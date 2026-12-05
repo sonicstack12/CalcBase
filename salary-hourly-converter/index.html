@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salary to Hourly &amp; Paycheck Take-Home Converter (2026)</title>
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="keywords" content="salary to hourly calculator, hourly to salary calculator, paycheck calculator, take home pay calculator, biweekly paycheck calculator, annual salary converter, overtime pay calculator 1.5x">
+  <meta name="description" content="Convert annual salary to hourly, daily, weekly, bi-weekly, and monthly pay—or hourly rate to annual salary—with overtime (1.5x) and estimated net take-home paycheck breakdown.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://calcbase.com/salary-hourly-converter/">
+  <meta property="og:title" content="Salary to Hourly &amp; Take-Home Paycheck Converter">
+  <meta property="og:description" content="Instant bidirectional salary, hourly, bi-weekly, and monthly gross vs. net paycheck conversion.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://calcbase.com/salary-hourly-converter/">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Salary to Hourly & Paycheck Take-Home Converter",
+        "url": "https://calcbase.com/salary-hourly-converter/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "description": "Convert between annual salary, hourly wage, bi-weekly paycheck, and monthly take-home pay with overtime and tax rate adjustments.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcbase.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Salary & Hourly Converter", "item": "https://calcbase.com/salary-hourly-converter/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much is $85,000 a year per hour?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Assuming a standard 40-hour workweek for 52 weeks (2,080 paid hours), $85,000 per year equals $40.87 per hour before taxes." }
+          },
+          {
+            "@type": "Question",
+            "name": "How much is $30 an hour annually?",
+            "acceptedAnswer": { "@type": "Answer", "text": "At 40 hours per week for 52 weeks (2,080 hours), $30 per hour equals $62,400 per year gross salary." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to calculator</a>
+  <div class="top-strip">
+    <div class="top-strip-inner">
+      <span>100% Client-Side Math · Zero Data Leaves Your Browser</span>
+      <span>Updated for 2026 · <a href="/about/">Formula Methodology</a></span>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs><linearGradient id="cl-g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#047857"/></linearGradient></defs>
+          <rect width="64" height="64" rx="16" fill="url(#cl-g)"/>
+          <rect x="14" y="14" width="36" height="36" rx="8" stroke="#fff" stroke-width="3.5" stroke-opacity="0.92"/>
+          <path d="M22 25h20M22 33h10M22 41h10" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+          <rect x="37" y="31" width="6" height="12" rx="2" fill="#34d399"/>
+        </svg>
+        CalcBase <span class="brand-tag">2026</span>
+      </a>
+      <nav id="primary-nav" class="nav-links" aria-label="Primary">
+        <a href="/mortgage-loan-calculator/">Mortgage</a>
+        <a href="/salary-hourly-converter/" class="active">Salary</a>
+        <a href="/freelance-tax-calculator/">1099 Tax</a>
+        <a href="/compound-interest-fire-calculator/">FIRE</a>
+        <a href="/solar-roi-calculator/">Solar</a>
+        <a href="/ai-token-cost-calculator/">AI Token</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">🌙 Dark</button>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>/</span> <span>Salary &amp; Hourly Converter</span>
+    </nav>
+
+    <section class="page-hero">
+      <h1>Salary to Hourly &amp; Take-Home Paycheck Converter</h1>
+      <p class="subtitle">Convert any annual salary or hourly wage into daily, weekly, bi-weekly, semi-monthly, and monthly gross vs. net take-home pay—including 1.5× overtime.</p>
+      <div class="trust-badges">
+        <span class="trust-badge">✓ Bidirectional Salary ↔ Hourly</span>
+        <span class="trust-badge">✓ 1.5× Overtime Support</span>
+        <span class="trust-badge">✓ Gross vs. Net Table</span>
+      </div>
+    </section>
+
+    <div class="calc-layout">
+      <section class="card" aria-label="Salary Inputs">
+        <div class="card-header">
+          <h2 class="card-title">Compensation &amp; Schedule</h2>
+          <button type="button" class="btn" id="reset-btn">Reset</button>
+        </div>
+
+        <div class="preset-bar" aria-label="Scenario Presets">
+          <button type="button" class="preset-btn" data-preset="hourly30">$30/hr Full-Time</button>
+          <button type="button" class="preset-btn" data-preset="sal85">$85,000 Salaried</button>
+          <button type="button" class="preset-btn" data-preset="sal135">$135,000 Senior</button>
+        </div>
+
+        <div class="form-grid">
+          <div class="field full">
+            <label for="input-mode">Start From</label>
+            <select id="input-mode">
+              <option value="annual">Annual Salary ($ / Year)</option>
+              <option value="hourly">Hourly Wage ($ / Hour)</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label for="amount" id="amount-label">Annual Gross Salary</label>
+            <div class="input-wrap has-prefix">
+              <span class="input-prefix">$</span>
+              <input type="number" id="amount" min="0" step="500" value="85000">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="hours-wk">Regular Hours / Week</label>
+            <input type="number" id="hours-wk" min="1" max="80" step="1" value="40">
+          </div>
+
+          <div class="field">
+            <label for="weeks-yr">Paid Weeks / Year</label>
+            <input type="number" id="weeks-yr" min="1" max="52" step="1" value="52">
+          </div>
+
+          <div class="field">
+            <label for="ot-hours">Overtime Hours / Week (1.5×)</label>
+            <input type="number" id="ot-hours" min="0" max="40" step="1" value="0">
+          </div>
+
+          <div class="field">
+            <label for="tax-pct">Est. Taxes &amp; Withholding (%) <span class="hint" id="tax-hint">24%</span></label>
+            <div class="input-wrap has-suffix">
+              <input type="number" id="tax-pct" min="0" max="60" step="1" value="24">
+              <span class="input-suffix">%</span>
+            </div>
+            <input type="range" id="tax-pct-range" min="0" max="50" step="1" value="24" aria-label="Tax rate slider">
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="share-btn">🔗 Copy Share Link</button>
+          <button type="button" class="btn" id="save-btn">★ Save Scenario</button>
+          <button type="button" class="btn" id="export-csv-btn">⬇ Export Pay Matrix CSV</button>
+          <button type="button" class="btn" onclick="window.print()">🖨 Print / PDF</button>
+        </div>
+      </section>
+
+      <aside class="results-sticky" aria-label="Paycheck Summary">
+        <div class="kpi-hero">
+          <div class="kpi-label" id="hero-label">Equivalent Hourly Rate (Gross)</div>
+          <div class="kpi-value tnum" id="res-primary">$0.00</div>
+          <div class="kpi-sub tnum" id="res-sub">Annual Gross: $0 · Net Take-Home: $0</div>
+
+          <div class="kpi-grid">
+            <div class="kpi-mini">
+              <div class="label">Bi-Weekly Net (26/yr)</div>
+              <div class="val tnum" style="color:var(--success);" id="res-biweekly">$0</div>
+            </div>
+            <div class="kpi-mini">
+              <div class="label">Monthly Net</div>
+              <div class="val tnum" id="res-monthly">$0</div>
+            </div>
+            <div class="kpi-mini">
+              <div class="label">Weekly Gross</div>
+              <div class="val tnum" id="res-weekly">$0</div>
+            </div>
+            <div class="kpi-mini">
+              <div class="label">Annual Taxes Est.</div>
+              <div class="val tnum" id="res-taxes">$0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SWAP FOR ADSENSE / MEDIAVINE 300x250 -->
+        <a href="/freelance-tax-calculator/" class="ad-slot ad-slot-rect house-ad" aria-label="Freelance Tax Calculator">
+          <span class="house-ad-badge">1099 vs. W-2</span>
+          <h4>Contracting Instead of Salaried?</h4>
+          <p>Calculate 15.3% self-employment tax, 2026 IRS brackets, and 20% QBI deductions in seconds.</p>
+          <span class="house-ad-cta">Open 1099 Tax Calculator →</span>
+        </a>
+
+        <div class="source-note">
+          <strong>2,080-Hour Benchmark:</strong> A standard 40-hour, 52-week year equals 2,080 paid hours (e.g., $85,000/yr = $40.87/hr).
+        </div>
+      </aside>
+    </div>
+
+    <section class="card" style="margin-top:28px;">
+      <div class="card-header">
+        <h2 class="card-title">Complete Gross vs. Net Paycheck Matrix</h2>
+        <span class="hint">Every pay period side by side</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pay Frequency</th>
+              <th>Gross Pay</th>
+              <th>Est. Taxes &amp; Withholding</th>
+              <th>Net Take-Home Pay</th>
+            </tr>
+          </thead>
+          <tbody id="pay-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SWAP FOR ADSENSE / MEDIAVINE 728x90 -->
+    <a href="/mortgage-loan-calculator/" class="ad-slot ad-slot-banner house-ad house-ad-banner" aria-label="Mortgage Calculator">
+      <div>
+        <span class="house-ad-badge" style="margin-bottom:4px;display:inline-block;">Home Buying Power</span>
+        <h4 style="margin:2px 0 4px;">See How Much House Your Take-Home Pay Supports</h4>
+        <p>Calculate monthly PITI payments, property taxes, and extra principal savings.</p>
+      </div>
+      <span class="house-ad-cta">Open Mortgage Calculator →</span>
+    </a>
+
+    <section class="editorial">
+      <article>
+        <h2>How Salary to Hourly Conversion Works</h2>
+        <p>Converting an annual salary to an hourly rate divides your total annual compensation by your total annual paid hours (typically 40 hours/week × 52 weeks = 2,080 hours). If you receive unpaid vacation, adjust <em>Paid Weeks / Year</em> to 50 or 48 to see your true effective hourly rate.</p>
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>How much is $85,000 a year per hour?</summary>
+            <p>Assuming 40 hours per week for 52 weeks (2,080 paid hours), $85,000 a year equals $40.87 per hour gross.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How much is $30 an hour annually?</summary>
+            <p>At 40 hours per week for 52 weeks, $30 per hour equals $62,400 per year before taxes and deductions.</p>
+          </details>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <a class="brand" href="/" style="margin-bottom:10px;">
+          <svg class="brand-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true" style="width:28px;height:28px;">
+            <defs><linearGradient id="cl-gf" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#047857"/></linearGradient></defs>
+            <rect width="64" height="64" rx="16" fill="url(#cl-gf)"/>
+            <rect x="14" y="14" width="36" height="36" rx="8" stroke="#fff" stroke-width="3.5" stroke-opacity="0.92"/>
+            <path d="M22 25h20M22 33h10M22 41h10" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+            <rect x="37" y="31" width="6" height="12" rx="2" fill="#34d399"/>
+          </svg>
+          CalcBase
+        </a>
+        <p>Independent, client-side financial, tax, clean-energy, and AI cost calculators engineered for speed and transparency.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <ul>
+          <li><a href="/mortgage-loan-calculator/">Mortgage &amp; Loan Calculator</a></li>
+          <li><a href="/salary-hourly-converter/">Salary &amp; Hourly Converter</a></li>
+          <li><a href="/debt-payoff-calculator/">Debt Payoff Calculator</a></li>
+          <li><a href="/freelance-tax-calculator/">Freelance Tax Calculator</a></li>
+          <li><a href="/compound-interest-fire-calculator/">Compound Interest &amp; FIRE</a></li>
+          <li><a href="/calorie-macro-calculator/">Calorie &amp; Macro Planner</a></li>
+          <li><a href="/solar-roi-calculator/">Solar ROI Calculator</a></li>
+          <li><a href="/ai-token-cost-calculator/">AI Token Cost Calculator</a></li>
+          <li><a href="/saas-unit-economics-calculator/">SaaS Unit Economics</a></li>
+          <li><a href="/adsense-mediavine-rpm-calculator/">AdSense &amp; Mediavine RPM</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Standards</h4>
+        <ul><li><a href="/about/">About &amp; Methodology</a></li></ul>
+      </div>
+      <div>
+        <h4>Legal &amp; Support</h4>
+        <ul>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/contact/">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-disclaimer">
+      <strong>Paycheck Disclaimer:</strong> Net take-home estimates apply a flat user-selected tax/withholding percentage. Actual W-2 paychecks depend on filing status, state/local taxes, FICA, health insurance, and 401(k) pre-tax deductions.
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CalcBase. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script src="/assets/common.js"></script>
+  <script>
+    (function () {
+      const DEFAULTS = { mode: 'annual', amt: 85000, hrs: 40, wks: 52, ot: 0, tax: 24 };
+      let state = CalcUI.loadStateFromUrl(DEFAULTS);
+
+      const els = {
+        mode: document.getElementById('input-mode'),
+        amt: document.getElementById('amount'),
+        amtLabel: document.getElementById('amount-label'),
+        hrs: document.getElementById('hours-wk'),
+        wks: document.getElementById('weeks-yr'),
+        ot: document.getElementById('ot-hours'),
+        tax: document.getElementById('tax-pct'),
+        taxR: document.getElementById('tax-pct-range')
+      };
+
+      function applyInputs() {
+        els.mode.value = state.mode === 'hourly' ? 'hourly' : 'annual';
+        els.amt.value = state.amt;
+        els.amtLabel.textContent = state.mode === 'hourly' ? 'Hourly Wage ($ / Hour)' : 'Annual Gross Salary';
+        els.hrs.value = state.hrs;
+        els.wks.value = state.wks;
+        els.ot.value = state.ot;
+        els.tax.value = state.tax;
+        els.taxR.value = Math.min(50, state.tax);
+      }
+
+      let latestRows = [];
+      function render() {
+        const hrs = Math.max(1, state.hrs);
+        const wks = Math.max(1, state.wks);
+        const effHoursPerWeek = hrs + state.ot * 1.5;
+        const totalEffHours = effHoursPerWeek * wks;
+
+        let annualGross = 0, hourlyRate = 0;
+        if (state.mode === 'hourly') {
+          hourlyRate = state.amt;
+          annualGross = hourlyRate * totalEffHours;
+          document.getElementById('hero-label').textContent = 'Equivalent Annual Salary (Gross)';
+          document.getElementById('res-primary').textContent = CalcUI.fmtCurrency(annualGross);
+        } else {
+          annualGross = state.amt;
+          hourlyRate = totalEffHours > 0 ? annualGross / totalEffHours : 0;
+          document.getElementById('hero-label').textContent = 'Equivalent Hourly Rate (Gross)';
+          document.getElementById('res-primary').textContent = `${CalcUI.fmtCurrency(hourlyRate, 2)} / hr`;
+        }
+
+        const taxFrac = Math.min(80, Math.max(0, state.tax)) / 100;
+        const annualTaxes = annualGross * taxFrac;
+        const annualNet = annualGross - annualTaxes;
+
+        document.getElementById('tax-hint').textContent = `${state.tax}%`;
+        document.getElementById('res-sub').textContent = `Annual Gross: ${CalcUI.fmtCurrency(annualGross)} · Net Take-Home: ${CalcUI.fmtCurrency(annualNet)}`;
+        document.getElementById('res-biweekly').textContent = CalcUI.fmtCurrency(annualNet / 26);
+        document.getElementById('res-monthly').textContent = CalcUI.fmtCurrency(annualNet / 12);
+        document.getElementById('res-weekly').textContent = CalcUI.fmtCurrency(annualGross / wks);
+        document.getElementById('res-taxes').textContent = CalcUI.fmtCurrency(annualTaxes);
+
+        const periods = [
+          ['Hourly', hourlyRate, 2],
+          ['Daily (8 hrs)', hourlyRate * (hrs / 5), 2],
+          ['Weekly', annualGross / wks, 0],
+          ['Bi-Weekly (26/yr)', annualGross / 26, 0],
+          ['Semi-Monthly (24/yr)', annualGross / 24, 0],
+          ['Monthly (12/yr)', annualGross / 12, 0],
+          ['Annual', annualGross, 0]
+        ];
+
+        latestRows = [['Frequency', 'Gross ($)', 'Est. Taxes ($)', 'Net Take-Home ($)']];
+        document.getElementById('pay-body').innerHTML = periods.map(([name, g, dec]) => {
+          const t = g * taxFrac;
+          const n = g - t;
+          latestRows.push([name, g.toFixed(2), t.toFixed(2), n.toFixed(2)]);
+          return `<tr>
+            <td><strong>${name}</strong></td>
+            <td class="tnum">${CalcUI.fmtCurrency(g, dec)}</td>
+            <td class="tnum" style="color:var(--danger);">-${CalcUI.fmtCurrency(t, dec)}</td>
+            <td class="tnum" style="color:var(--success);font-weight:700;">${CalcUI.fmtCurrency(n, dec)}</td>
+          </tr>`;
+        }).join('');
+
+        CalcUI.syncStateToUrl(state);
+      }
+
+      function bindPair(numEl, rangeEl, key) {
+        const update = (v) => {
+          state[key] = Math.max(0, parseFloat(v) || 0);
+          numEl.value = state[key];
+          if (rangeEl) rangeEl.value = state[key];
+          render();
+        };
+        numEl.addEventListener('input', () => update(numEl.value));
+        rangeEl?.addEventListener('input', () => update(rangeEl.value));
+      }
+
+      bindPair(els.amt, null, 'amt');
+      bindPair(els.hrs, null, 'hrs');
+      bindPair(els.wks, null, 'wks');
+      bindPair(els.ot, null, 'ot');
+      bindPair(els.tax, els.taxR, 'tax');
+      els.mode.addEventListener('change', () => {
+        state.mode = els.mode.value;
+        state.amt = state.mode === 'hourly' ? 40 : 85000;
+        applyInputs();
+        render();
+      });
+
+      document.getElementById('reset-btn').addEventListener('click', () => { state = { ...DEFAULTS }; applyInputs(); render(); });
+      const PRESETS = {
+        hourly30: { mode: 'hourly', amt: 30, hrs: 40, wks: 52, ot: 0, tax: 22 },
+        sal85: { mode: 'annual', amt: 85000, hrs: 40, wks: 52, ot: 0, tax: 24 },
+        sal135: { mode: 'annual', amt: 135000, hrs: 40, wks: 52, ot: 0, tax: 28 }
+      };
+      document.querySelectorAll('[data-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => { state = { ...state, ...PRESETS[btn.dataset.preset] }; applyInputs(); render(); });
+      });
+
+      document.getElementById('share-btn').addEventListener('click', () => CalcUI.copyShareUrl());
+      document.getElementById('save-btn').addEventListener('click', () => {
+        CalcUI.saveScenario('Salary', state.mode === 'hourly' ? `$${state.amt}/hr` : CalcUI.fmtCurrency(state.amt));
+      });
+      document.getElementById('export-csv-btn').addEventListener('click', () => CalcUI.downloadCSV('salary-paycheck-matrix.csv', latestRows));
+
+      applyInputs();
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Freelance Tax Calculator (2026 IRS) — 1099 &amp; Self-Employment Estimator</title>
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="keywords" content="freelance tax calculator 2026, 1099 tax calculator, self employment tax calculator, quarterly estimated tax calculator, irs 2026 tax brackets calculator, qbi deduction calculator, schedule c tax estimator">
+  <meta name="description" content="Calculate your 2026 federal, self-employment (15.3%), and state taxes as a freelancer or 1099 contractor. Includes 2026 IRS brackets, $184,500 Social Security cap, 20% QBI deduction, and quarterly payment dates.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://calcbase.com/freelance-tax-calculator/">
+  <meta property="og:title" content="Freelance &amp; 1099 Tax Calculator (2026 IRS Brackets)">
+  <meta property="og:description" content="Exact 2026 self-employment tax, federal brackets, QBI deduction, and quarterly estimated payment schedule.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://calcbase.com/freelance-tax-calculator/">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Freelance & 1099 Tax Calculator (2026)",
+        "url": "https://calcbase.com/freelance-tax-calculator/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "description": "Free 2026 US freelance and 1099 self-employment tax calculator with IRS brackets, standard deduction, Social Security wage base, and quarterly tax schedule.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcbase.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Freelance Tax Calculator", "item": "https://calcbase.com/freelance-tax-calculator/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the 2026 self-employment tax rate and Social Security cap?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The self-employment tax rate is 15.3% (12.4% Social Security + 2.9% Medicare) applied to 92.35% of your net freelance profit. For 2026, the Social Security portion is capped at $184,500 of net earnings."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the 2026 standard deduction?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For the 2026 tax year, the IRS standard deduction is $16,100 for Single and Married Filing Separately, $32,200 for Married Filing Jointly, and $24,150 for Head of Household."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much should a freelancer set aside for taxes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most freelancers set aside 25% to 35% of net profit (gross income minus business expenses) to cover 15.3% self-employment tax plus federal and state income taxes."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to calculator</a>
+    <div class="top-strip">
+    <div class="top-strip-inner">
+      <span>100% Client-Side Math · Zero Data Leaves Your Browser</span>
+      <span>Updated for 2026 · <a href="/about/">Formula Methodology</a></span>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs><linearGradient id="cl-g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#047857"/></linearGradient></defs>
+          <rect width="64" height="64" rx="16" fill="url(#cl-g)"/>
+          <rect x="14" y="14" width="36" height="36" rx="8" stroke="#fff" stroke-width="3.5" stroke-opacity="0.92"/>
+          <path d="M22 25h20M22 33h10M22 41h10" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+          <rect x="37" y="31" width="6" height="12" rx="2" fill="#34d399"/>
+        </svg>
+        CalcBase <span class="brand-tag">2026</span>
+      </a>
+      <nav id="primary-nav" class="nav-links" aria-label="Primary">
+        <a href="/mortgage-loan-calculator/">Mortgage</a>
+        <a href="/salary-hourly-converter/">Salary</a>
+        <a href="/freelance-tax-calculator/" class="active">1099 Tax</a>
+        <a href="/compound-interest-fire-calculator/">FIRE</a>
+        <a href="/solar-roi-calculator/">Solar</a>
+        <a href="/ai-token-cost-calculator/">AI Token</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">🌙 Dark</button>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>/</span> <span>Freelance Tax Calculator</span>
+    </nav>
+
+    <section class="page-hero">
+      <h1>Freelance &amp; 1099 Tax Calculator (2026 IRS)</h1>
+      <p class="subtitle">Estimate your 2026 self-employment tax, federal income tax, state tax, take-home pay, and IRS quarterly estimated payments in real time.</p>
+      <div class="trust-badges">
+        <span class="trust-badge">✓ 2026 IRS Brackets</span>
+        <span class="trust-badge">✓ $184,500 SS Cap</span>
+        <span class="trust-badge">✓ 20% QBI Deduction</span>
+        <span class="trust-badge">✓ Quarterly Due Dates</span>
+      </div>
+    </section>
+
+    <div class="calc-layout">
+      <section class="card" aria-label="Tax Inputs">
+        <div class="card-header">
+          <h2 class="card-title">2026 Income &amp; Deductions</h2>
+          <button type="button" class="btn" id="reset-btn">Reset</button>
+        </div>
+
+        <div class="preset-bar" aria-label="Scenario Presets">
+          <button type="button" class="preset-btn" data-preset="starter">Side Hustle ($45k)</button>
+          <button type="button" class="preset-btn" data-preset="solo">Full-Time Consultant ($110k)</button>
+          <button type="button" class="preset-btn" data-preset="senior">Senior Contractor ($220k)</button>
+        </div>
+
+        <div class="form-grid">
+          <div class="field full">
+            <label for="filing-status">Filing Status</label>
+            <select id="filing-status">
+              <option value="single">Single ($16,100 std. deduction)</option>
+              <option value="mfj">Married Filing Jointly ($32,200 std. deduction)</option>
+              <option value="hoh">Head of Household ($24,150 std. deduction)</option>
+              <option value="mfs">Married Filing Separately ($16,100 std. deduction)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="gross-income">Annual 1099 / Gross Income</label>
+            <div class="input-wrap has-prefix">
+              <span class="input-prefix">$</span>
+              <input type="number" id="gross-income" min="0" step="1000" value="110000">
+            </div>
+            <input type="range" id="gross-income-range" min="10000" max="500000" step="1000" value="110000" aria-label="Gross income slider">
+          </div>
+
+          <div class="field">
+            <label for="expenses">Business Expenses <span class="hint">Software, gear, home office</span></label>
+            <div class="input-wrap has-prefix">
+              <span class="input-prefix">$</span>
+              <input type="number" id="expenses" min="0" step="500" value="15000">
+            </div>
+            <input type="range" id="expenses-range" min="0" max="150000" step="500" value="15000" aria-label="Business expenses slider">
+          </div>
+
+          <div class="field">
+            <label for="retirement">Solo 401(k) / SEP IRA</label>
+            <div class="input-wrap has-prefix">
+              <span class="input-prefix">$</span>
+              <input type="number" id="retirement" min="0" step="500" value="6000">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="state-rate">Effective State Tax Rate <span class="hint" id="state-rate-hint">5.0%</span></label>
+            <div class="input-wrap has-suffix">
+              <input type="number" id="state-rate" min="0" max="15" step="0.1" value="5.0">
+              <span class="input-suffix">%</span>
+            </div>
+            <input type="range" id="state-rate-range" min="0" max="13.3" step="0.1" value="5.0" aria-label="State tax rate slider">
+          </div>
+
+          <div class="field full">
+            <div class="toggle-row">
+              <div>
+                <strong>Apply 20% QBI Deduction (Section 199A)</strong>
+                <div class="hint">Most sole proprietors &amp; LLCs deduct up to 20% of qualified business income</div>
+              </div>
+              <input type="checkbox" id="qbi-toggle" checked style="width:20px;height:20px;cursor:pointer;">
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="share-btn">🔗 Copy Share Link</button>
+          <button type="button" class="btn" id="export-csv-btn">⬇ Export Quarterly CSV</button>
+          <button type="button" class="btn" onclick="window.print()">🖨 Print / PDF</button>
+        </div>
+      </section>
+
+      <aside class="results-sticky" aria-label="Tax Results">
+        <div class="kpi-hero">
+          <div class="kpi-label">Estimated Total 2026 Tax</div>
+          <div class="kpi-value tnum" id="res-total-tax">$0</div>
+          <div class="kpi-sub tnum" id="res-quarterly">Set aside $0 / quarter · Effective rate: 0%</div>
+
+          <div class="kpi-grid">
+            <div class="kpi-mini">
+              <div class="label">Net Take-Home Pay</div>
+              <div class="val tnum" style="color:var(--success);" id="res-takehome">$0</div>
+            </div>
+            <div class="kpi-mini">
+              <div class="label">Monthly Take-Home</div>
+              <div class="val tnum" id="res-monthly-net">$0</div>
+            </div>
+            <div class="kpi-mini">
+              <div class="label">Effective Tax Rate</div>
+              <div class="val tnum" id="res-eff-rate">0%</div>
+            </div>
+            <div class="kpi-mini">
+              <div class="label">Marginal Federal Bracket</div>
+              <div class="val tnum" id="res-marginal">0%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom:12px;">Tax &amp; Income Allocation</h3>
+          <div class="stacked-bar" aria-hidden="true">
+            <div id="bar-net" class="bar-seg" style="background:#059669;width:70%;"></div>
+            <div id="bar-se" class="bar-seg" style="background:#2563eb;width:12%;"></div>
+            <div id="bar-fed" class="bar-seg" style="background:#f59e0b;width:12%;"></div>
+            <div id="bar-state" class="bar-seg" style="background:#ef4444;width:6%;"></div>
+          </div>
+          <ul class="breakdown-list">
+            <li><span>Net Business Profit</span><strong class="tnum" id="bk-profit">$0</strong></li>
+            <li><span>Self-Employment Tax (15.3%)</span><strong class="tnum" id="bk-se">$0</strong></li>
+            <li><span>50% SE Tax + Std. + QBI Deductions</span><strong class="tnum" id="bk-deductions">$0</strong></li>
+            <li><span>Federal Income Tax</span><strong class="tnum" id="bk-fed">$0</strong></li>
+            <li><span>State Income Tax</span><strong class="tnum" id="bk-state">$0</strong></li>
+          </ul>
+        </div>
+
+        <!-- SWAP FOR ADSENSE / MEDIAVINE 300x250 -->
+        <a href="/compound-interest-fire-calculator/" class="ad-slot ad-slot-rect house-ad" aria-label="Invest Your Solo 401(k) Savings">
+          <span class="house-ad-badge">Wealth Planning</span>
+          <h4>Invest Your Solo 401(k) Savings</h4>
+          <p>See how your tax-advantaged retirement contributions compound over 20–30 years with inflation adjustment.</p>
+          <span class="house-ad-cta">Open FIRE Calculator →</span>
+        </a>
+
+        <div class="source-note">
+          <strong>2026 IRS Parameter Verification:</strong> Uses 2026 federal brackets, \$16,100–\$32,200 standard deductions, \$184,500 Social Security wage base, and 92.35% net SE multiplier.
+        </div>
+      </aside>
+    </div>
+
+    <section class="card" style="margin-top:28px;">
+      <div class="card-header">
+        <h2 class="card-title">2026 Quarterly Estimated Tax Schedule (IRS Form 1040-ES)</h2>
+        <span class="hint">Equal quarterly installments based on your estimated total tax</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Quarter</th>
+              <th>Income Period</th>
+              <th>IRS Due Date</th>
+              <th>Federal + SE</th>
+              <th>State Est.</th>
+              <th>Total Quarterly Payment</th>
+            </tr>
+          </thead>
+          <tbody id="quarterly-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SWAP FOR ADSENSE / MEDIAVINE 728x90 -->
+    <a href="/adsense-mediavine-rpm-calculator/" class="ad-slot ad-slot-banner house-ad house-ad-banner" aria-label="Monetizing a Niche Site or Newsletter?">
+      <div>
+        <span class="house-ad-badge" style="margin-bottom:4px;display:inline-block;">Creator & Publisher Tool</span>
+        <h4 style="margin:2px 0 4px;">Monetizing a Niche Site or Newsletter?</h4>
+        <p>Forecast Google AdSense vs. Mediavine Journey RPMs by niche, Tier-1 geo share, and seasonality.</p>
+      </div>
+      <span class="house-ad-cta">Estimate Ad Revenue →</span>
+    </a>
+
+    <section class="editorial">
+      <article>
+        <h2>How 2026 Freelance &amp; 1099 Taxes Are Calculated</h2>
+        <p>Unlike W-2 employees whose employers split payroll taxes, independent contractors pay both the employer and employee portions of Social Security and Medicare—known as <strong>Self-Employment (SE) Tax</strong>.</p>
+
+        <div class="formula-box">
+          Net Profit = Gross 1099 Income − Business Expenses<br>
+          Taxable SE Earnings = Net Profit × 92.35%<br>
+          SE Tax = (min(Taxable SE, $184,500) × 12.4%) + (Taxable SE × 2.9%) + Additional Medicare (0.9% over threshold)
+        </div>
+
+        <h3>Key 2026 IRS Updates Built Into This Tool</h3>
+        <ul>
+          <li><strong>Higher 2026 Standard Deduction:</strong> \$16,100 (Single / MFS), \$32,200 (Married Filing Jointly), and \$24,150 (Head of Household).</li>
+          <li><strong>2026 Social Security Wage Base:</strong> Raised to \$184,500. Any net SE earnings above \$184,500 are exempt from the 12.4% Social Security tax, though Medicare (2.9%) still applies.</li>
+          <li><strong>Above-the-Line Deductions:</strong> You automatically deduct 50% of your SE tax plus Solo 401(k)/SEP IRA contributions before federal income tax brackets are applied.</li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Do I have to pay quarterly estimated taxes?</summary>
+            <p>Generally, yes—if you expect to owe \$1,000 or more in federal tax for the year, the IRS requires quarterly payments in April, June, September, and January to avoid underpayment penalties.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How does the 20% QBI deduction work?</summary>
+            <p>Under Section 199A, eligible freelancers can deduct up to 20% of their qualified business income (net profit minus 50% SE tax and retirement contributions), subject to taxable income limits.</p>
+          </details>
+        </div>
+      </article>
+    </section>
+  </main>
+
+
+
+  
+
+  <footer class="site-footer">
+<div class="footer-inner">
+      <div><a class="brand" href="/" style="margin-bottom:10px;">
+        <svg class="brand-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true" style="width:28px;height:28px;">
+          <defs><linearGradient id="cl-gf" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#047857"/></linearGradient></defs>
+          <rect width="64" height="64" rx="16" fill="url(#cl-gf)"/>
+          <rect x="14" y="14" width="36" height="36" rx="8" stroke="#fff" stroke-width="3.5" stroke-opacity="0.92"/>
+          <path d="M22 25h20M22 33h10M22 41h10" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+          <rect x="37" y="31" width="6" height="12" rx="2" fill="#34d399"/>
+        </svg>
+        CalcBase
+      </a><p>Independent, client-side financial, tax, clean-energy, and AI cost calculators engineered for speed and transparency.</p></div>
+      <div>
+                <h4>Calculators</h4>
+        <ul>
+          <li><a href="/mortgage-loan-calculator/">Mortgage &amp; Loan Calculator</a></li>
+          <li><a href="/salary-hourly-converter/">Salary &amp; Hourly Converter</a></li>
+          <li><a href="/debt-payoff-calculator/">Debt Payoff Calculator</a></li>
+          <li><a href="/freelance-tax-calculator/">Freelance Tax Calculator</a></li>
+          <li><a href="/compound-interest-fire-calculator/">Compound Interest &amp; FIRE</a></li>
+          <li><a href="/calorie-macro-calculator/">Calorie &amp; Macro Planner</a></li>
+          <li><a href="/solar-roi-calculator/">Solar ROI Calculator</a></li>
+          <li><a href="/ai-token-cost-calculator/">AI Token Cost Calculator</a></li>
+          <li><a href="/saas-unit-economics-calculator/">SaaS Unit Economics</a></li>
+          <li><a href="/adsense-mediavine-rpm-calculator/">AdSense &amp; Mediavine RPM</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Standards</h4>
+        <ul>
+          <li><a href="/about/">About &amp; Methodology</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal &amp; Support</h4>
+        <ul>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/contact/">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-disclaimer">
+      <strong>Tax Disclaimer:</strong> Estimates are for educational planning only and do not constitute tax, legal, or CPA advice. Consult a licensed tax professional for Schedule C, QBI eligibility, and state-specific rules.
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CalcBase. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script src="/assets/common.js"></script>
+  <script>
+    (function () {
+      const STD_DED = { single: 16100, mfj: 32200, hoh: 24150, mfs: 16100 };
+      const ADD_MED_THRESH = { single: 200000, mfj: 250000, hoh: 200000, mfs: 125000 };
+      const BRACKETS = {
+        single: [
+          [12400, 0.10], [50400, 0.12], [105700, 0.22], [201775, 0.24],
+          [256225, 0.32], [640600, 0.35], [Infinity, 0.37]
+        ],
+        mfj: [
+          [24800, 0.10], [100800, 0.12], [211400, 0.22], [403550, 0.24],
+          [512450, 0.32], [768700, 0.35], [Infinity, 0.37]
+        ],
+        hoh: [
+          [17700, 0.10], [67450, 0.12], [105700, 0.22], [201750, 0.24],
+          [256200, 0.32], [640600, 0.35], [Infinity, 0.37]
+        ],
+        mfs: [
+          [12400, 0.10], [50400, 0.12], [105700, 0.22], [201775, 0.24],
+          [256225, 0.32], [384350, 0.35], [Infinity, 0.37]
+        ]
+      };
+      const SS_CAP_2026 = 184500;
+
+      const DEFAULTS = { status: 'single', gross: 110000, exp: 15000, ret: 6000, statePct: 5.0, qbi: true };
+      let state = CalcUI.loadStateFromUrl(DEFAULTS);
+
+      const els = {
+        status: document.getElementById('filing-status'),
+        gross: document.getElementById('gross-income'),
+        grossR: document.getElementById('gross-income-range'),
+        exp: document.getElementById('expenses'),
+        expR: document.getElementById('expenses-range'),
+        ret: document.getElementById('retirement'),
+        statePct: document.getElementById('state-rate'),
+        stateR: document.getElementById('state-rate-range'),
+        qbi: document.getElementById('qbi-toggle')
+      };
+
+      function applyInputs() {
+        els.status.value = BRACKETS[state.status] ? state.status : 'single';
+        els.gross.value = state.gross;
+        els.grossR.value = Math.min(500000, state.gross);
+        els.exp.value = state.exp;
+        els.expR.value = Math.min(150000, state.exp);
+        els.ret.value = state.ret;
+        els.statePct.value = state.statePct;
+        els.stateR.value = Math.min(13.3, state.statePct);
+        els.qbi.checked = state.qbi;
+      }
+
+      let latestRows = [];
+      function render() {
+        const profit = Math.max(0, state.gross - state.exp);
+        const seBase = profit * 0.9235;
+        const ssTax = Math.min(seBase, SS_CAP_2026) * 0.124;
+        const medTax = seBase * 0.029;
+        const addMedThresh = ADD_MED_THRESH[state.status] || 200000;
+        const addMedTax = Math.max(0, seBase - addMedThresh) * 0.009;
+        const seTax = ssTax + medTax + addMedTax;
+        const halfSe = (ssTax + medTax) * 0.5;
+
+        const agi = Math.max(0, profit - halfSe - state.ret);
+        const stdDed = STD_DED[state.status] || 16100;
+        const preQbiTaxable = Math.max(0, agi - stdDed);
+        const qbiDed = state.qbi ? Math.min(agi * 0.20, preQbiTaxable * 0.20) : 0;
+        const taxableFed = Math.max(0, preQbiTaxable - qbiDed);
+
+        let fedTax = 0;
+        let marginal = 0.10;
+        let prev = 0;
+        for (const [cap, rate] of BRACKETS[state.status] || BRACKETS.single) {
+          if (taxableFed > prev) {
+            const slice = Math.min(taxableFed, cap) - prev;
+            fedTax += slice * rate;
+            marginal = rate;
+            prev = cap;
+          } else {
+            break;
+          }
+        }
+
+        const stateTax = Math.max(0, profit - state.ret) * (state.statePct / 100);
+        const totalTax = seTax + fedTax + stateTax;
+        const takeHome = Math.max(0, profit - totalTax);
+        const effRate = profit > 0 ? (totalTax / profit) * 100 : 0;
+
+        document.getElementById('state-rate-hint').textContent = `${state.statePct.toFixed(1)}%`;
+        document.getElementById('res-total-tax').textContent = CalcUI.fmtCurrency(totalTax);
+        document.getElementById('res-quarterly').textContent = `Set aside ${CalcUI.fmtCurrency(totalTax / 4)} / quarter · Effective rate: ${effRate.toFixed(1)}%`;
+        document.getElementById('res-takehome').textContent = CalcUI.fmtCurrency(takeHome);
+        document.getElementById('res-monthly-net').textContent = CalcUI.fmtCurrency(takeHome / 12);
+        document.getElementById('res-eff-rate').textContent = `${effRate.toFixed(1)}%`;
+        document.getElementById('res-marginal').textContent = `${(marginal * 100).toFixed(0)}%`;
+
+        document.getElementById('bk-profit').textContent = CalcUI.fmtCurrency(profit);
+        document.getElementById('bk-se').textContent = CalcUI.fmtCurrency(seTax);
+        document.getElementById('bk-deductions').textContent = CalcUI.fmtCurrency(halfSe + stdDed + qbiDed + state.ret);
+        document.getElementById('bk-fed').textContent = CalcUI.fmtCurrency(fedTax);
+        document.getElementById('bk-state').textContent = CalcUI.fmtCurrency(stateTax);
+
+        const denom = profit || 1;
+        document.getElementById('bar-net').style.width = `${(takeHome / denom) * 100}%`;
+        document.getElementById('bar-se').style.width = `${(seTax / denom) * 100}%`;
+        document.getElementById('bar-fed').style.width = `${(fedTax / denom) * 100}%`;
+        document.getElementById('bar-state').style.width = `${(stateTax / denom) * 100}%`;
+
+        const quarters = [
+          ['Q1', 'Jan 1 – Mar 31, 2026', 'Apr 15, 2026'],
+          ['Q2', 'Apr 1 – May 31, 2026', 'Jun 15, 2026'],
+          ['Q3', 'Jun 1 – Aug 31, 2026', 'Sep 15, 2026'],
+          ['Q4', 'Sep 1 – Dec 31, 2026', 'Jan 15, 2027']
+        ];
+        const qFed = (fedTax + seTax) / 4;
+        const qState = stateTax / 4;
+        latestRows = [['Quarter', 'Period', 'Due Date', 'Federal+SE', 'State', 'Total']];
+        document.getElementById('quarterly-body').innerHTML = quarters
+          .map(([q, period, due]) => {
+            latestRows.push([q, period, due, qFed.toFixed(2), qState.toFixed(2), (qFed + qState).toFixed(2)]);
+            return `<tr>
+              <td><strong>${q}</strong></td>
+              <td>${period}</td>
+              <td>${due}</td>
+              <td class="tnum">${CalcUI.fmtCurrency(qFed)}</td>
+              <td class="tnum">${CalcUI.fmtCurrency(qState)}</td>
+              <td class="tnum"><strong>${CalcUI.fmtCurrency(qFed + qState)}</strong></td>
+            </tr>`;
+          })
+          .join('');
+
+        CalcUI.syncStateToUrl(state);
+      }
+
+      function bindPair(numEl, rangeEl, key) {
+        const update = (v) => {
+          state[key] = Math.max(0, parseFloat(v) || 0);
+          numEl.value = state[key];
+          if (rangeEl) rangeEl.value = state[key];
+          render();
+        };
+        numEl.addEventListener('input', () => update(numEl.value));
+        rangeEl?.addEventListener('input', () => update(rangeEl.value));
+      }
+
+      bindPair(els.gross, els.grossR, 'gross');
+      bindPair(els.exp, els.expR, 'exp');
+      bindPair(els.ret, null, 'ret');
+      bindPair(els.statePct, els.stateR, 'statePct');
+      els.status.addEventListener('change', () => { state.status = els.status.value; render(); });
+      els.qbi.addEventListener('change', () => { state.qbi = els.qbi.checked; render(); });
+
+      document.getElementById('reset-btn').addEventListener('click', () => {
+        state = { ...DEFAULTS };
+        applyInputs();
+        render();
+      });
+
+      const PRESETS = {
+        starter: { status: 'single', gross: 45000, exp: 5000, ret: 0, statePct: 4.0, qbi: true },
+        solo: { status: 'single', gross: 110000, exp: 15000, ret: 6000, statePct: 5.0, qbi: true },
+        senior: { status: 'mfj', gross: 220000, exp: 25000, ret: 23000, statePct: 6.0, qbi: true }
+      };
+      document.querySelectorAll('[data-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state = { ...state, ...PRESETS[btn.dataset.preset] };
+          applyInputs();
+          render();
+        });
+      });
+      document.getElementById('share-btn').addEventListener('click', () => CalcUI.copyShareUrl());
+      document.getElementById('export-csv-btn').addEventListener('click', () => CalcUI.downloadCSV('2026-quarterly-tax-schedule.csv', latestRows));
+
+      applyInputs();
+      render();
+    })();
+  </script>
+</body>
+</html>

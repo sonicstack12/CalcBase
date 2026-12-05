@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compound Interest &amp; FIRE Retirement Calculator (2026) — Inflation-Adjusted</title>
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="keywords" content="compound interest calculator, fire retirement calculator, 4 percent rule calculator, investment growth calculator, inflation adjusted compound interest, financial independence calculator">
+  <meta name="description" content="Calculate compound interest, inflation-adjusted real wealth, and your FIRE (Financial Independence) target using the 4% safe withdrawal rule. Includes year-by-year SVG chart and CSV export.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://calcbase.com/compound-interest-fire-calculator/">
+  <meta property="og:title" content="Compound Interest &amp; FIRE Retirement Calculator">
+  <meta property="og:description" content="Model nominal vs. real investment growth, total interest earned, and years to Financial Independence.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://calcbase.com/compound-interest-fire-calculator/">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Compound Interest & FIRE Retirement Calculator",
+        "url": "https://calcbase.com/compound-interest-fire-calculator/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "description": "Free compound interest and FIRE retirement calculator with inflation adjustment, 4% rule safe withdrawal, and CSV export.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcbase.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Compound Interest & FIRE Calculator", "item": "https://calcbase.com/compound-interest-fire-calculator/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the 4% Rule in FIRE retirement planning?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The 4% rule suggests you can safely withdraw 4% of your invested portfolio in Year 1 of retirement (adjusted for inflation thereafter) with high probability of the portfolio lasting 30+ years. Your FIRE target is 25 times your annual retirement expenses."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does inflation adjustment matter for compound interest?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nominal portfolio balances look large over 20–30 years, but inflation reduces purchasing power. Adjusting for inflation (real return) shows what your future portfolio can actually buy in today's dollars."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to calculator</a>
+  <div class="top-strip">
+    <div class="top-strip-inner">
+      <span>100% Client-Side Math · Zero Data Leaves Your Browser</span>
+      <span>Updated for 2026 · <a href="/about/">Formula Methodology</a></span>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs><linearGradient id="cl-g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#047857"/></linearGradient></defs>
+          <rect width="64" height="64" rx="16" fill="url(#cl-g)"/>
+          <rect x="14" y="14" width="36" height="36" rx="8" stroke="#fff" stroke-width="3.5" stroke-opacity="0.92"/>
+          <path d="M22 25h20M22 33h10M22 41h10" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+          <rect x="37" y="31" width="6" height="12" rx="2" fill="#34d399"/>
+        </svg>
+        CalcBase <span class="brand-tag">2026</span>
+      </a>
+      <nav id="primary-nav" class="nav-links" aria-label="Primary">
+        <a href="/mortgage-loan-calculator/">Mortgage</a>
+        <a href="/salary-hourly-converter/">Salary</a>
+        <a href="/freelance-tax-calculator/">1099 Tax</a>
+        <a href="/compound-interest-fire-calculator/" class="active">FIRE</a>
+        <a href="/solar-roi-calculator/">Solar</a>
+        <a href="/ai-token-cost-calculator/">AI Token</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">🌙 Dark</button>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>/</span> <span>Compound Interest &amp; FIRE Calculator</span>
+    </nav>
+
+    <section class="page-hero">
+      <h1>Compound Interest &amp; FIRE Retirement Calculator</h1>
+      <p class="subtitle">Project nominal and inflation-adjusted investment growth, compare principal vs. compound returns, and calculate your exact Financial Independence (4% rule) timeline.</p>
+      <div class="trust-badges">
+        <span class="trust-badge">✓ Monthly Compounding</span>
+        <span class="trust-badge">✓ Inflation-Adjusted (Real $)</span>
+        <span class="trust-badge">✓ 4% Rule FIRE Target</span>
+        <span class="trust-badge">✓ CSV Schedule Export</span>
+      </div>
+    </section>
+
+    <div class="calc-layout">
+      <section class="card" aria-label="Investment Inputs">
+        <div class="card-header">
+          <h2 class="card-title">Portfolio &amp; Contribution Plan</h2>
+          <button type="button" class="btn" id="reset-btn">Reset</button>
+        </div>
+
+        <div class="preset-bar" aria-label="Scenario Presets">
+          <button type="button" class="preset-btn" data-preset="early">Early Career ($500/mo)</button>
+          <button type="button" class="preset-btn" data-preset="fire">Aggressive FIRE ($2,500/mo)</button>
+          <button type="button" class="preset-btn" data-preset="coast">Coast FIRE ($120k start)</button>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="principal">Starting Principal</label>
+            <div class="input-wrap has-prefix">
+              <span class="input-prefix">$</span>
+              <input type="number" id="principal" min="0" step="1000" value="25000">
+            </div>
+            <input type="range" id="principal-range" min="0" max="500000" step="1000" value="25000" aria-label="Starting principal slider">
+          </div>
+
+          <div class="field">
+            <label for="monthly">Monthly Contribution</label>
+            <div class="input-wrap has-prefix">
+              <span class="input-prefix">$</span>
+              <input type="number" id="monthly" min="0" step="50" value="1200">
+            </div>
+            <input type="range" id="monthly-range" min="0" max="10000" step="50" value="1200" aria-label="Monthly contribution slider">
+          </div>
+
+          <div class="field">
+            <label for="years">Investment Horizon (Years) <span class="hint" id="years-hint">25 yrs</span></label>
+            <input type="number" id="years" min="1" max="60" step="1" value="25">
+            <input type="range" id="years-range" min="1" max="50" step="1" value="25" aria-label="Years slider">
+          </div>
+
+          <div class="field">
+            <label for="return-rate">Expected Annual Return (%)</label>
+            <div class="input-wrap has-suffix">
+              <input type="number" id="return-rate" min="0" max="20" step="0.1" value="8.0">
+              <span class="input-suffix">%</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="inflation">Annual Inflation (%)</label>
+            <div class="input-wrap has-suffix">
+              <input type="number" id="inflation" min="0" max="10" step="0.1" value="2.5">
+              <span class="input-suffix">%</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="annual-spend">Target Annual Retirement Spend</label>
+            <div class="input-wrap has-prefix">
+              <span class="input-prefix">$</span>
+              <input type="number" id="annual-spend" min="10000" step="2000" value="60000">
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="share-btn">🔗 Copy Share Link</button>
+          <button type="button" class="btn" id="export-csv-btn">⬇ Export Yearly CSV</button>
+          <button type="button" class="btn" onclick="window.print()">🖨 Print / PDF</button>
+        </div>
+      </section>
+
+      <aside class="results-sticky" aria-label="Compound Interest Results">
+        <div class="kpi-hero">
+          <div class="kpi-label">Projected Final Portfolio (Nominal)</div>
+          <div class="kpi-value tnum" id="res-final">$0</div>
+          <div class="kpi-sub tnum" id="res-real">Inflation-Adjusted (Today's $): $0</div>
+
+          <div class="kpi-grid">
+            <div class="kpi-mini">
+              <div class="label">Total Contributions</div>
+              <div class="val tnum" id="res-contrib">$0</div>
+            </div>
+            <div class="kpi-mini">
+              <div class="label">Compound Growth</div>
+              <div class="val tnum" style="color:var(--success);" id="res-growth">$0</div>
+            </div>
+            <div class="kpi-mini">
+              <div class="label">4% Safe Monthly Income</div>
+              <div class="val tnum" id="res-swr">$0/mo</div>
+            </div>
+            <div class="kpi-mini">
+              <div class="label">FIRE Target (25× Spend)</div>
+              <div class="val tnum" id="res-fire-years">0 yrs</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom:8px;">Portfolio Growth Curve</h3>
+          <div id="chart-wrap" style="width:100%;height:185px;"></div>
+          <div class="stacked-bar" aria-hidden="true">
+            <div id="bar-contrib" class="bar-seg" style="background:#2563eb;width:40%;"></div>
+            <div id="bar-interest" class="bar-seg" style="background:#047857;width:60%;"></div>
+          </div>
+          <ul class="breakdown-list">
+            <li><span>Principal + Contributions</span><strong class="tnum" id="bk-contrib">$0</strong></li>
+            <li><span>Compound Interest Earned</span><strong class="tnum" style="color:var(--success);" id="bk-interest">$0</strong></li>
+            <li><span>Required FIRE Nest Egg</span><strong class="tnum" id="bk-fire-target">$0</strong></li>
+          </ul>
+        </div>
+
+        <!-- SWAP FOR ADSENSE / MEDIAVINE 300x250 -->
+        <a href="/freelance-tax-calculator/" class="ad-slot ad-slot-rect house-ad" aria-label="Lower Your 2026 Tax Bill">
+          <span class="house-ad-badge">Tax Optimization</span>
+          <h4>Lower Your 2026 Tax Bill</h4>
+          <p>Calculate Solo 401(k) deductions, QBI 20% savings, and quarterly 1099 taxes to free up more investment cash.</p>
+          <span class="house-ad-cta">Open Tax Calculator →</span>
+        </a>
+
+        <div class="source-note">
+          <strong>Calculation Standard:</strong> Uses monthly compounding (<code>r / 12</code>), Fisher-adjusted real return for inflation, and the 4% Safe Withdrawal Rate (25× annual expenses).
+        </div>
+      </aside>
+    </div>
+
+    <section class="card" style="margin-top:28px;">
+      <div class="card-header">
+        <h2 class="card-title">Year-by-Year Compounding Schedule</h2>
+        <span class="hint">Nominal balance vs. purchasing power in today's dollars</span>
+      </div>
+      <div class="table-wrap" style="max-height:360px;overflow-y:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Year</th>
+              <th>Total Contributed</th>
+              <th>Interest Earned</th>
+              <th>Nominal Balance</th>
+              <th>Real Balance (Today's $)</th>
+            </tr>
+          </thead>
+          <tbody id="fire-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SWAP FOR ADSENSE / MEDIAVINE 728x90 -->
+    <a href="/solar-roi-calculator/" class="ad-slot ad-slot-banner house-ad house-ad-banner" aria-label="Calculate Residential Solar Payback & 25-Year Profit">
+      <div>
+        <span class="house-ad-badge" style="margin-bottom:4px;display:inline-block;">Clean Energy ROI</span>
+        <h4 style="margin:2px 0 4px;">Calculate Residential Solar Payback & 25-Year Profit</h4>
+        <p>Model utility rate inflation, 0.5%/yr panel degradation, and CO₂ offset with a live cashflow chart.</p>
+      </div>
+      <span class="house-ad-cta">Open Solar ROI Tool →</span>
+    </a>
+
+    <section class="editorial">
+      <article>
+        <h2>How Compound Interest &amp; FIRE Math Work</h2>
+        <p>Compound interest accelerates wealth because your investment returns generate their own returns each month. When paired with consistent monthly contributions, the majority of a 25-year portfolio comes from compounding rather than out-of-pocket deposits.</p>
+        <div class="formula-box">
+          Monthly Rate (i) = Annual Return / 12<br>
+          Real Annual Return = ((1 + Return) / (1 + Inflation)) − 1<br>
+          FIRE Target = Annual Retirement Spend × 25 (4% Safe Withdrawal Rate)
+        </div>
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>What is the 4% Rule in FIRE retirement planning?</summary>
+            <p>The 4% rule states that withdrawing 4% of your portfolio in Year 1 of retirement (adjusted for inflation annually) has historically sustained a balanced stock/bond portfolio for 30+ years.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Should I plan using nominal or inflation-adjusted returns?</summary>
+            <p>Always budget your retirement lifestyle using inflation-adjusted (real) dollars so you know what your nest egg can actually purchase in today's terms.</p>
+          </details>
+        </div>
+      </article>
+    </section>
+  </main>
+
+
+
+  
+
+  <footer class="site-footer">
+<div class="footer-inner">
+      <div><a class="brand" href="/" style="margin-bottom:10px;">
+        <svg class="brand-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true" style="width:28px;height:28px;">
+          <defs><linearGradient id="cl-gf" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#047857"/></linearGradient></defs>
+          <rect width="64" height="64" rx="16" fill="url(#cl-gf)"/>
+          <rect x="14" y="14" width="36" height="36" rx="8" stroke="#fff" stroke-width="3.5" stroke-opacity="0.92"/>
+          <path d="M22 25h20M22 33h10M22 41h10" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+          <rect x="37" y="31" width="6" height="12" rx="2" fill="#34d399"/>
+        </svg>
+        CalcBase
+      </a><p>Independent, client-side financial, tax, clean-energy, and AI cost calculators engineered for speed and transparency.</p></div>
+      <div>
+        <h4>Calculators</h4>
+        <ul>
+          <li><a href="/mortgage-loan-calculator/">Mortgage &amp; Loan Calculator</a></li>
+          <li><a href="/salary-hourly-converter/">Salary &amp; Hourly Converter</a></li>
+          <li><a href="/debt-payoff-calculator/">Debt Payoff Calculator</a></li>
+          <li><a href="/freelance-tax-calculator/">Freelance Tax Calculator</a></li>
+          <li><a href="/compound-interest-fire-calculator/">Compound Interest &amp; FIRE</a></li>
+          <li><a href="/calorie-macro-calculator/">Calorie &amp; Macro Planner</a></li>
+          <li><a href="/solar-roi-calculator/">Solar ROI Calculator</a></li>
+          <li><a href="/ai-token-cost-calculator/">AI Token Cost Calculator</a></li>
+          <li><a href="/saas-unit-economics-calculator/">SaaS Unit Economics</a></li>
+          <li><a href="/adsense-mediavine-rpm-calculator/">AdSense &amp; Mediavine RPM</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Standards</h4>
+        <ul>
+          <li><a href="/about/">About &amp; Methodology</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal &amp; Support</h4>
+        <ul>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/contact/">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-disclaimer">
+      <strong>Investment Disclaimer:</strong> Projections assume a constant compound annual return for illustrative purposes only. Actual market returns fluctuate, and past performance does not guarantee future results.
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CalcBase. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script src="/assets/common.js"></script>
+  <script>
+    (function () {
+      const DEFAULTS = { p: 25000, m: 1200, yrs: 25, r: 8.0, inf: 2.5, spend: 60000 };
+      let state = CalcUI.loadStateFromUrl(DEFAULTS);
+
+      const els = {
+        p: document.getElementById('principal'),
+        pR: document.getElementById('principal-range'),
+        m: document.getElementById('monthly'),
+        mR: document.getElementById('monthly-range'),
+        yrs: document.getElementById('years'),
+        yrsR: document.getElementById('years-range'),
+        r: document.getElementById('return-rate'),
+        inf: document.getElementById('inflation'),
+        spend: document.getElementById('annual-spend')
+      };
+
+      function applyInputs() {
+        els.p.value = state.p; els.pR.value = Math.min(500000, state.p);
+        els.m.value = state.m; els.mR.value = Math.min(10000, state.m);
+        els.yrs.value = state.yrs; els.yrsR.value = Math.min(50, state.yrs);
+        els.r.value = state.r;
+        els.inf.value = state.inf;
+        els.spend.value = state.spend;
+      }
+
+      function renderChart(nomPts, contribPts) {
+        const wrap = document.getElementById('chart-wrap');
+        const w = 360, h = 175, pad = 26;
+        const maxY = Math.max(...nomPts, 1000);
+        const x = (i) => pad + (i / (nomPts.length - 1)) * (w - pad * 2);
+        const y = (v) => h - pad - (v / maxY) * (h - pad * 2);
+        const pNom = nomPts.map((v, i) => `${i === 0 ? 'M' : 'L'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+        const pCon = contribPts.map((v, i) => `${i === 0 ? 'M' : 'L'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+
+        wrap.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="100%" role="img" aria-label="Portfolio growth curve">
+          <path d="${pCon}" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="4 3" />
+          <path d="${pNom}" fill="none" stroke="var(--success)" stroke-width="2.75" stroke-linecap="round" />
+          <text x="${pad}" y="14" font-size="10" fill="var(--text-subtle)">${CalcUI.fmtCurrency(maxY)}</text>
+          <text x="${pad}" y="${h - 6}" font-size="10" fill="var(--text-subtle)">Yr 0</text>
+          <text x="${w - pad - 32}" y="${h - 6}" font-size="10" fill="var(--text-subtle)">Yr ${nomPts.length - 1}</text>
+        </svg>`;
+      }
+
+      let latestRows = [];
+      function render() {
+        const yrs = Math.max(1, Math.min(60, Math.round(state.yrs)));
+        const mr = (state.r / 100) / 12;
+        const infDec = state.inf / 100;
+        const fireTarget = state.spend * 25;
+
+        let bal = state.p;
+        let contrib = state.p;
+        const nomPts = [bal];
+        const contribPts = [contrib];
+        let fireYear = bal >= fireTarget ? 0 : null;
+
+        latestRows = [['Year', 'Total Contributed', 'Interest Earned', 'Nominal Balance', 'Real Balance (Today $)']];
+        let html = '';
+
+        for (let yr = 1; yr <= yrs; yr++) {
+          for (let mo = 1; mo <= 12; mo++) {
+            bal = bal * (1 + mr) + state.m;
+            contrib += state.m;
+          }
+          const realBal = bal / Math.pow(1 + infDec, yr);
+          const interest = bal - contrib;
+          if (fireYear === null && realBal >= fireTarget) fireYear = yr;
+          nomPts.push(bal);
+          contribPts.push(contrib);
+          latestRows.push([yr, contrib.toFixed(0), interest.toFixed(0), bal.toFixed(0), realBal.toFixed(0)]);
+          html += `<tr>
+            <td>Year ${yr}</td>
+            <td class="tnum">${CalcUI.fmtCurrency(contrib)}</td>
+            <td class="tnum" style="color:var(--success);">${CalcUI.fmtCurrency(interest)}</td>
+            <td class="tnum"><strong>${CalcUI.fmtCurrency(bal)}</strong></td>
+            <td class="tnum">${CalcUI.fmtCurrency(realBal)}</td>
+          </tr>`;
+        }
+        document.getElementById('fire-body').innerHTML = html;
+
+        const finalReal = bal / Math.pow(1 + infDec, yrs);
+        const totalInterest = Math.max(0, bal - contrib);
+        const swrMonthly = (finalReal * 0.04) / 12;
+
+        document.getElementById('years-hint').textContent = `${yrs} yrs`;
+        document.getElementById('res-final').textContent = CalcUI.fmtCurrency(bal);
+        document.getElementById('res-real').textContent = `Inflation-Adjusted (Today's $): ${CalcUI.fmtCurrency(finalReal)}`;
+        document.getElementById('res-contrib').textContent = CalcUI.fmtCurrency(contrib);
+        document.getElementById('res-growth').textContent = CalcUI.fmtCurrency(totalInterest);
+        document.getElementById('res-swr').textContent = `${CalcUI.fmtCurrency(swrMonthly)}/mo`;
+        document.getElementById('res-fire-years').textContent = fireYear !== null ? `${fireYear} yrs` : `>${yrs} yrs`;
+
+        document.getElementById('bk-contrib').textContent = CalcUI.fmtCurrency(contrib);
+        document.getElementById('bk-interest').textContent = CalcUI.fmtCurrency(totalInterest);
+        document.getElementById('bk-fire-target').textContent = CalcUI.fmtCurrency(fireTarget);
+
+        const denom = bal || 1;
+        document.getElementById('bar-contrib').style.width = `${(contrib / denom) * 100}%`;
+        document.getElementById('bar-interest').style.width = `${(totalInterest / denom) * 100}%`;
+
+        renderChart(nomPts, contribPts);
+        CalcUI.syncStateToUrl(state);
+      }
+
+      function bindPair(numEl, rangeEl, key) {
+        const update = (v) => {
+          state[key] = Math.max(0, parseFloat(v) || 0);
+          numEl.value = state[key];
+          if (rangeEl) rangeEl.value = state[key];
+          render();
+        };
+        numEl.addEventListener('input', () => update(numEl.value));
+        rangeEl?.addEventListener('input', () => update(rangeEl.value));
+      }
+
+      bindPair(els.p, els.pR, 'p');
+      bindPair(els.m, els.mR, 'm');
+      bindPair(els.yrs, els.yrsR, 'yrs');
+      bindPair(els.r, null, 'r');
+      bindPair(els.inf, null, 'inf');
+      bindPair(els.spend, null, 'spend');
+
+      document.getElementById('reset-btn').addEventListener('click', () => { state = { ...DEFAULTS }; applyInputs(); render(); });
+      const PRESETS = {
+        early: { p: 5000, m: 500, yrs: 35, r: 8.5, inf: 2.5, spend: 55000 },
+        fire: { p: 40000, m: 2500, yrs: 20, r: 8.0, inf: 2.5, spend: 65000 },
+        coast: { p: 120000, m: 300, yrs: 25, r: 8.0, inf: 2.5, spend: 60000 }
+      };
+      document.querySelectorAll('[data-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => { state = { ...state, ...PRESETS[btn.dataset.preset] }; applyInputs(); render(); });
+      });
+
+      document.getElementById('share-btn').addEventListener('click', () => CalcUI.copyShareUrl());
+      document.getElementById('export-csv-btn').addEventListener('click', () => CalcUI.downloadCSV('compound-interest-fire-schedule.csv', latestRows));
+
+      applyInputs();
+      render();
+    })();
+  </script>
+</body>
+</html>

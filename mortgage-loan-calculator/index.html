@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mortgage &amp; Extra Payment Calculator (2026) — PITI &amp; Amortization</title>
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="keywords" content="mortgage calculator, free mortgage calculator with extra payments, home loan calculator, piti calculator, mortgage amortization calculator, house payment calculator, 30 year vs 15 year mortgage calculator">
+  <meta name="description" content="Calculate monthly mortgage payments (PITI: principal, interest, taxes, insurance, HOA), see how extra monthly payments shave years off your loan, and export your amortization schedule to CSV.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://calcbase.com/mortgage-loan-calculator/">
+  <meta property="og:title" content="Mortgage &amp; Extra Payment Calculator (PITI &amp; Amortization)">
+  <meta property="og:description" content="See exact monthly PITI payments, total interest, and years saved with extra principal payments.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://calcbase.com/mortgage-loan-calculator/">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Mortgage & Extra Payment Calculator",
+        "url": "https://calcbase.com/mortgage-loan-calculator/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "description": "Calculate monthly mortgage PITI payments, amortization schedules, and interest saved from extra monthly principal payments.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcbase.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Mortgage Calculator", "item": "https://calcbase.com/mortgage-loan-calculator/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much does an extra $200 a month save on a 30-year mortgage?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On a typical $350,000 30-year fixed mortgage at 6.5%, paying an extra $200/month toward principal can save over $95,000 in interest and pay off the loan roughly 5 years early."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does PITI stand for in a mortgage payment?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "PITI stands for Principal, Interest, Taxes (property tax), and Insurance (homeowners insurance)—the four core components of a monthly housing payment."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to calculator</a>
+  <div class="top-strip">
+    <div class="top-strip-inner">
+      <span>100% Client-Side Math · Zero Data Leaves Your Browser</span>
+      <span>Updated for 2026 · <a href="/about/">Formula Methodology</a></span>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs><linearGradient id="cl-g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#047857"/></linearGradient></defs>
+          <rect width="64" height="64" rx="16" fill="url(#cl-g)"/>
+          <rect x="14" y="14" width="36" height="36" rx="8" stroke="#fff" stroke-width="3.5" stroke-opacity="0.92"/>
+          <path d="M22 25h20M22 33h10M22 41h10" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+          <rect x="37" y="31" width="6" height="12" rx="2" fill="#34d399"/>
+        </svg>
+        CalcBase <span class="brand-tag">2026</span>
+      </a>
+      <nav id="primary-nav" class="nav-links" aria-label="Primary">
+        <a href="/mortgage-loan-calculator/" class="active">Mortgage</a>
+        <a href="/salary-hourly-converter/">Salary</a>
+        <a href="/freelance-tax-calculator/">1099 Tax</a>
+        <a href="/compound-interest-fire-calculator/">FIRE</a>
+        <a href="/solar-roi-calculator/">Solar</a>
+        <a href="/ai-token-cost-calculator/">AI Token</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">🌙 Dark</button>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>/</span> <span>Mortgage &amp; Extra Payment Calculator</span>
+    </nav>
+
+    <section class="page-hero">
+      <h1>Mortgage, PITI &amp; Extra Payment Calculator</h1>
+      <p class="subtitle">Calculate your exact monthly housing payment (Principal, Interest, Property Tax, Insurance, HOA) and see how extra monthly principal payments cut years and interest off your loan.</p>
+      <div class="trust-badges">
+        <span class="trust-badge">✓ Full PITI Breakdown</span>
+        <span class="trust-badge">✓ Extra Payment Payoff Savings</span>
+        <span class="trust-badge">✓ Amortization CSV Export</span>
+      </div>
+    </section>
+
+    <div class="calc-layout">
+      <section class="card" aria-label="Mortgage Inputs">
+        <div class="card-header">
+          <h2 class="card-title">Loan &amp; Property Details</h2>
+          <button type="button" class="btn" id="reset-btn">Reset</button>
+        </div>
+
+        <div class="preset-bar" aria-label="Scenario Presets">
+          <button type="button" class="preset-btn" data-preset="starter">First-Time ($400k · 20% down)</button>
+          <button type="button" class="preset-btn" data-preset="refi15">15-Yr Refinance ($350k)</button>
+          <button type="button" class="preset-btn" data-preset="accel">Payoff Boost (+$400/mo)</button>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="home-price">Home Price</label>
+            <div class="input-wrap has-prefix">
+              <span class="input-prefix">$</span>
+              <input type="number" id="home-price" min="50000" step="5000" value="420000">
+            </div>
+            <input type="range" id="home-price-range" min="100000" max="1500000" step="5000" value="420000" aria-label="Home price slider">
+          </div>
+
+          <div class="field">
+            <label for="down-pct">Down Payment (%) <span class="hint" id="down-amt-hint">$84,000</span></label>
+            <div class="input-wrap has-suffix">
+              <input type="number" id="down-pct" min="0" max="80" step="1" value="20">
+              <span class="input-suffix">%</span>
+            </div>
+            <input type="range" id="down-pct-range" min="0" max="50" step="1" value="20" aria-label="Down payment slider">
+          </div>
+
+          <div class="field">
+            <label for="loan-term">Loan Term</label>
+            <select id="loan-term">
+              <option value="30">30 Years Fixed</option>
+              <option value="20">20 Years Fixed</option>
+              <option value="15">15 Years Fixed</option>
+              <option value="10">10 Years Fixed</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="rate">Interest Rate (APR %)</label>
+            <div class="input-wrap has-suffix">
+              <input type="number" id="rate" min="0.5" max="15" step="0.125" value="6.375">
+              <span class="input-suffix">%</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="prop-tax">Annual Property Tax</label>
+            <div class="input-wrap has-prefix">
+              <span class="input-prefix">$</span>
+              <input type="number" id="prop-tax" min="0" step="200" value="4800">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="insurance">Annual Home Insurance</label>
+            <div class="input-wrap has-prefix">
+              <span class="input-prefix">$</span>
+              <input type="number" id="insurance" min="0" step="100" value="1600">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="hoa">Monthly HOA Dues</label>
+            <div class="input-wrap has-prefix">
+              <span class="input-prefix">$</span>
+              <input type="number" id="hoa" min="0" step="25" value="0">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="extra">Extra Monthly Principal</label>
+            <div class="input-wrap has-prefix">
+              <span class="input-prefix">$</span>
+              <input type="number" id="extra" min="0" step="50" value="200">
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="share-btn">🔗 Copy Share Link</button>
+          <button type="button" class="btn" id="save-btn">★ Save Scenario</button>
+          <button type="button" class="btn" id="export-csv-btn">⬇ Export Amortization CSV</button>
+          <button type="button" class="btn" onclick="window.print()">🖨 Print / PDF</button>
+        </div>
+      </section>
+
+      <aside class="results-sticky" aria-label="Mortgage Results">
+        <div class="kpi-hero">
+          <div class="kpi-label">Total Monthly Payment (PITI + HOA)</div>
+          <div class="kpi-value tnum" id="res-monthly">$0</div>
+          <div class="kpi-sub tnum" id="res-sub">Loan Amount: $0 · Base P&amp;I: $0/mo</div>
+
+          <div class="kpi-grid">
+            <div class="kpi-mini">
+              <div class="label">Payoff Time (w/ Extra)</div>
+              <div class="val tnum" id="res-payoff">30.0 yrs</div>
+            </div>
+            <div class="kpi-mini">
+              <div class="label">Interest Saved</div>
+              <div class="val tnum" style="color:var(--success);" id="res-saved">$0</div>
+            </div>
+            <div class="kpi-mini">
+              <div class="label">Total Interest Paid</div>
+              <div class="val tnum" id="res-interest">$0</div>
+            </div>
+            <div class="kpi-mini">
+              <div class="label">Total Cost of Loan</div>
+              <div class="val tnum" id="res-total">$0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom:10px;">Monthly Payment Breakdown</h3>
+          <div class="stacked-bar" aria-hidden="true">
+            <div id="bar-pi" class="bar-seg" style="background:#1d4ed8;width:70%;"></div>
+            <div id="bar-tax" class="bar-seg" style="background:#f59e0b;width:18%;"></div>
+            <div id="bar-ins" class="bar-seg" style="background:#047857;width:12%;"></div>
+          </div>
+          <ul class="breakdown-list">
+            <li><span>Principal &amp; Interest (Base)</span><strong class="tnum" id="bk-pi">$0</strong></li>
+            <li><span>Property Taxes</span><strong class="tnum" id="bk-tax">$0</strong></li>
+            <li><span>Homeowners Insurance</span><strong class="tnum" id="bk-ins">$0</strong></li>
+            <li><span>HOA + Extra Principal</span><strong class="tnum" id="bk-extra">$0</strong></li>
+          </ul>
+        </div>
+
+        <!-- SWAP FOR ADSENSE / MEDIAVINE 300x250 -->
+        <a href="/compound-interest-fire-calculator/" class="ad-slot ad-slot-rect house-ad" aria-label="Compound Interest Calculator">
+          <span class="house-ad-badge">Smart Comparison</span>
+          <h4>Pay Off Mortgage vs. Invest Extra Cash?</h4>
+          <p>Compare your mortgage interest rate against long-term market compounding in our FIRE Calculator.</p>
+          <span class="house-ad-cta">Compare Investment Return →</span>
+        </a>
+
+        <div class="source-note">
+          <strong>Amortization Standard:</strong> Standard fixed-rate monthly compounding (<code>r / 12</code>) with extra payments applied 100% to principal.
+        </div>
+      </aside>
+    </div>
+
+    <section class="card" style="margin-top:28px;">
+      <div class="card-header">
+        <h2 class="card-title">Annual Amortization Schedule (With Extra Payments)</h2>
+        <span class="hint">Principal vs. interest paid each year</span>
+      </div>
+      <div class="table-wrap" style="max-height:360px;overflow-y:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Year</th>
+              <th>Principal Paid</th>
+              <th>Interest Paid</th>
+              <th>Ending Balance</th>
+            </tr>
+          </thead>
+          <tbody id="amort-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SWAP FOR ADSENSE / MEDIAVINE 728x90 -->
+    <a href="/solar-roi-calculator/" class="ad-slot ad-slot-banner house-ad house-ad-banner" aria-label="Solar ROI Calculator">
+      <div>
+        <span class="house-ad-badge" style="margin-bottom:4px;display:inline-block;">Homeowner Savings</span>
+        <h4 style="margin:2px 0 4px;">Cut Your Monthly Homeownership Costs with Solar</h4>
+        <p>Model 25-year solar payback, tax credits, and electric bill elimination for your property.</p>
+      </div>
+      <span class="house-ad-cta">Open Solar Calculator →</span>
+    </a>
+
+    <section class="editorial">
+      <article>
+        <h2>How Monthly Mortgage Payments &amp; Extra Principal Work</h2>
+        <p>Your base mortgage payment (Principal &amp; Interest) stays fixed for the life of a fixed-rate loan, while the split between interest and principal shifts every month. Adding even a modest extra monthly payment directly reduces principal, compounding your interest savings.</p>
+        <div class="formula-box">
+          M = P × [r(1 + r)^n] / [(1 + r)^n − 1]<br>
+          where P = Loan Principal, r = Annual Rate / 12, n = Term Years × 12
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <a class="brand" href="/" style="margin-bottom:10px;">
+          <svg class="brand-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true" style="width:28px;height:28px;">
+            <defs><linearGradient id="cl-gf" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#047857"/></linearGradient></defs>
+            <rect width="64" height="64" rx="16" fill="url(#cl-gf)"/>
+            <rect x="14" y="14" width="36" height="36" rx="8" stroke="#fff" stroke-width="3.5" stroke-opacity="0.92"/>
+            <path d="M22 25h20M22 33h10M22 41h10" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+            <rect x="37" y="31" width="6" height="12" rx="2" fill="#34d399"/>
+          </svg>
+          CalcBase
+        </a>
+        <p>Independent, client-side financial, tax, clean-energy, and AI cost calculators engineered for speed and transparency.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <ul>
+          <li><a href="/mortgage-loan-calculator/">Mortgage &amp; Loan Calculator</a></li>
+          <li><a href="/salary-hourly-converter/">Salary &amp; Hourly Converter</a></li>
+          <li><a href="/debt-payoff-calculator/">Debt Payoff Calculator</a></li>
+          <li><a href="/freelance-tax-calculator/">Freelance Tax Calculator</a></li>
+          <li><a href="/compound-interest-fire-calculator/">Compound Interest &amp; FIRE</a></li>
+          <li><a href="/calorie-macro-calculator/">Calorie &amp; Macro Planner</a></li>
+          <li><a href="/solar-roi-calculator/">Solar ROI Calculator</a></li>
+          <li><a href="/ai-token-cost-calculator/">AI Token Cost Calculator</a></li>
+          <li><a href="/saas-unit-economics-calculator/">SaaS Unit Economics</a></li>
+          <li><a href="/adsense-mediavine-rpm-calculator/">AdSense &amp; Mediavine RPM</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Standards</h4>
+        <ul><li><a href="/about/">About &amp; Methodology</a></li></ul>
+      </div>
+      <div>
+        <h4>Legal &amp; Support</h4>
+        <ul>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/contact/">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-disclaimer">
+      <strong>Mortgage Disclaimer:</strong> Estimates exclude private mortgage insurance (PMI) if down payment is below 20%, closing costs, and local escrow adjustments. Verify official loan terms with your lender.
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CalcBase. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script src="/assets/common.js"></script>
+  <script>
+    (function () {
+      const DEFAULTS = { price: 420000, down: 20, term: 30, rate: 6.375, tax: 4800, ins: 1600, hoa: 0, extra: 200 };
+      let state = CalcUI.loadStateFromUrl(DEFAULTS);
+
+      const els = {
+        price: document.getElementById('home-price'),
+        priceR: document.getElementById('home-price-range'),
+        down: document.getElementById('down-pct'),
+        downR: document.getElementById('down-pct-range'),
+        term: document.getElementById('loan-term'),
+        rate: document.getElementById('rate'),
+        tax: document.getElementById('prop-tax'),
+        ins: document.getElementById('insurance'),
+        hoa: document.getElementById('hoa'),
+        extra: document.getElementById('extra')
+      };
+
+      function applyInputs() {
+        els.price.value = state.price; els.priceR.value = Math.min(1500000, state.price);
+        els.down.value = state.down; els.downR.value = Math.min(50, state.down);
+        els.term.value = String(state.term);
+        els.rate.value = state.rate;
+        els.tax.value = state.tax;
+        els.ins.value = state.ins;
+        els.hoa.value = state.hoa;
+        els.extra.value = state.extra;
+      }
+
+      function simLoan(principal, mr, months, extraPay) {
+        if (principal <= 0) return { basePI: 0, totalInt: 0, monthsPaid: 0, yearly: [] };
+        const basePI = mr > 0 ? principal * (mr * Math.pow(1 + mr, months)) / (Math.pow(1 + mr, months) - 1) : principal / months;
+        let bal = principal, totalInt = 0, m = 0;
+        let yrP = 0, yrI = 0;
+        const yearly = [];
+        while (bal > 0.01 && m < months + 120) {
+          m++;
+          const interest = bal * mr;
+          const prin = Math.min(bal, (basePI - interest) + extraPay);
+          bal = Math.max(0, bal - prin);
+          totalInt += interest;
+          yrP += prin;
+          yrI += interest;
+          if (m % 12 === 0 || bal <= 0.01) {
+            yearly.push({ yr: Math.ceil(m / 12), prin: yrP, int: yrI, bal });
+            yrP = 0; yrI = 0;
+          }
+        }
+        return { basePI, totalInt, monthsPaid: m, yearly };
+      }
+
+      let latestRows = [];
+      function render() {
+        const downAmt = state.price * (state.down / 100);
+        const principal = Math.max(0, state.price - downAmt);
+        const mr = (state.rate / 100) / 12;
+        const months = state.term * 12;
+
+        const baseSim = simLoan(principal, mr, months, 0);
+        const extraSim = simLoan(principal, mr, months, state.extra);
+
+        const moTax = state.tax / 12;
+        const moIns = state.ins / 12;
+        const totalMo = baseSim.basePI + moTax + moIns + state.hoa + state.extra;
+        const intSaved = Math.max(0, baseSim.totalInt - extraSim.totalInt);
+        const yrsPaid = extraSim.monthsPaid / 12;
+
+        document.getElementById('down-amt-hint').textContent = CalcUI.fmtCurrency(downAmt);
+        document.getElementById('res-monthly').textContent = CalcUI.fmtCurrency(totalMo);
+        document.getElementById('res-sub').textContent = `Loan: ${CalcUI.fmtCurrency(principal)} · Base P&I: ${CalcUI.fmtCurrency(baseSim.basePI)}/mo`;
+        document.getElementById('res-payoff').textContent = `${yrsPaid.toFixed(1)} yrs`;
+        document.getElementById('res-saved').textContent = CalcUI.fmtCurrency(intSaved);
+        document.getElementById('res-interest').textContent = CalcUI.fmtCurrency(extraSim.totalInt);
+        document.getElementById('res-total').textContent = CalcUI.fmtCurrency(principal + extraSim.totalInt);
+
+        document.getElementById('bk-pi').textContent = CalcUI.fmtCurrency(baseSim.basePI);
+        document.getElementById('bk-tax').textContent = CalcUI.fmtCurrency(moTax);
+        document.getElementById('bk-ins').textContent = CalcUI.fmtCurrency(moIns);
+        document.getElementById('bk-extra').textContent = CalcUI.fmtCurrency(state.hoa + state.extra);
+
+        const denom = totalMo || 1;
+        document.getElementById('bar-pi').style.width = `${(baseSim.basePI / denom) * 100}%`;
+        document.getElementById('bar-tax').style.width = `${(moTax / denom) * 100}%`;
+        document.getElementById('bar-ins').style.width = `${(moIns / denom) * 100}%`;
+
+        latestRows = [['Year', 'Principal Paid ($)', 'Interest Paid ($)', 'Ending Balance ($)']];
+        document.getElementById('amort-body').innerHTML = extraSim.yearly.map((y) => {
+          latestRows.push([y.yr, y.prin.toFixed(0), y.int.toFixed(0), y.bal.toFixed(0)]);
+          return `<tr>
+            <td>Year ${y.yr}</td>
+            <td class="tnum">${CalcUI.fmtCurrency(y.prin)}</td>
+            <td class="tnum">${CalcUI.fmtCurrency(y.int)}</td>
+            <td class="tnum"><strong>${CalcUI.fmtCurrency(y.bal)}</strong></td>
+          </tr>`;
+        }).join('');
+
+        CalcUI.syncStateToUrl(state);
+      }
+
+      function bindPair(numEl, rangeEl, key) {
+        const update = (v) => {
+          state[key] = Math.max(0, parseFloat(v) || 0);
+          numEl.value = state[key];
+          if (rangeEl) rangeEl.value = state[key];
+          render();
+        };
+        numEl.addEventListener('input', () => update(numEl.value));
+        rangeEl?.addEventListener('input', () => update(rangeEl.value));
+      }
+
+      bindPair(els.price, els.priceR, 'price');
+      bindPair(els.down, els.downR, 'down');
+      bindPair(els.rate, null, 'rate');
+      bindPair(els.tax, null, 'tax');
+      bindPair(els.ins, null, 'ins');
+      bindPair(els.hoa, null, 'hoa');
+      bindPair(els.extra, null, 'extra');
+      els.term.addEventListener('change', () => { state.term = parseInt(els.term.value, 10) || 30; render(); });
+
+      document.getElementById('reset-btn').addEventListener('click', () => { state = { ...DEFAULTS }; applyInputs(); render(); });
+      const PRESETS = {
+        starter: { price: 400000, down: 20, term: 30, rate: 6.375, tax: 4600, ins: 1500, hoa: 0, extra: 0 },
+        refi15: { price: 350000, down: 20, term: 15, rate: 5.625, tax: 4200, ins: 1400, hoa: 0, extra: 0 },
+        accel: { price: 420000, down: 20, term: 30, rate: 6.375, tax: 4800, ins: 1600, hoa: 0, extra: 400 }
+      };
+      document.querySelectorAll('[data-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => { state = { ...state, ...PRESETS[btn.dataset.preset] }; applyInputs(); render(); });
+      });
+
+      document.getElementById('share-btn').addEventListener('click', () => CalcUI.copyShareUrl());
+      document.getElementById('save-btn').addEventListener('click', () => {
+        CalcUI.saveScenario('Mortgage', `${CalcUI.fmtCurrency(state.price)} (${state.term}yr @ ${state.rate}%)`);
+      });
+      document.getElementById('export-csv-btn').addEventListener('click', () => CalcUI.downloadCSV('mortgage-amortization.csv', latestRows));
+
+      applyInputs();
+      render();
+    })();
+  </script>
+</body>
+</html>

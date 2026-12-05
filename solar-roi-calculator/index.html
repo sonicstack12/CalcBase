@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solar ROI &amp; Payback Period Calculator (2026) — 25-Year Savings</title>
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="keywords" content="solar roi calculator, solar panel payback period calculator, solar savings calculator, home solar cost estimator, solar tax credit calculator, 25 year solar cashflow">
+  <meta name="description" content="Calculate your solar panel payback period, 25-year net savings, IRR, and CO2 offset. Adjust system size, cost per watt, tax credits/rebates, and utility rate inflation.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://calcbase.com/solar-roi-calculator/">
+  <meta property="og:title" content="Solar ROI &amp; Payback Period Calculator (25-Year Cashflow)">
+  <meta property="og:description" content="Find out how many years until your solar panels pay for themselves and your 25-year net return.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://calcbase.com/solar-roi-calculator/">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Solar ROI & Payback Period Calculator",
+        "url": "https://calcbase.com/solar-roi-calculator/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "description": "Free interactive solar panel ROI and payback period calculator modeling 25-year cashflow, utility inflation, panel degradation, and incentives.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcbase.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Solar ROI Calculator", "item": "https://calcbase.com/solar-roi-calculator/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the average solar panel payback period?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most residential solar installations pay for themselves in 6 to 10 years, depending on local electricity rates, peak sun hours, installation cost per watt, and available state or utility incentives."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How fast do solar panels degrade each year?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Modern monocrystalline solar panels degrade at roughly 0.4% to 0.5% per year, meaning they still produce around 88% of their original output in Year 25."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to calculator</a>
+    <div class="top-strip">
+    <div class="top-strip-inner">
+      <span>100% Client-Side Math · Zero Data Leaves Your Browser</span>
+      <span>Updated for 2026 · <a href="/about/">Formula Methodology</a></span>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs><linearGradient id="cl-g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#047857"/></linearGradient></defs>
+          <rect width="64" height="64" rx="16" fill="url(#cl-g)"/>
+          <rect x="14" y="14" width="36" height="36" rx="8" stroke="#fff" stroke-width="3.5" stroke-opacity="0.92"/>
+          <path d="M22 25h20M22 33h10M22 41h10" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+          <rect x="37" y="31" width="6" height="12" rx="2" fill="#34d399"/>
+        </svg>
+        CalcBase <span class="brand-tag">2026</span>
+      </a>
+      <nav id="primary-nav" class="nav-links" aria-label="Primary">
+        <a href="/mortgage-loan-calculator/">Mortgage</a>
+        <a href="/salary-hourly-converter/">Salary</a>
+        <a href="/freelance-tax-calculator/">1099 Tax</a>
+        <a href="/compound-interest-fire-calculator/">FIRE</a>
+        <a href="/solar-roi-calculator/" class="active">Solar</a>
+        <a href="/ai-token-cost-calculator/">AI Token</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">🌙 Dark</button>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>/</span> <span>Solar ROI Calculator</span>
+    </nav>
+
+    <section class="page-hero">
+      <h1>Solar Panel ROI &amp; Payback Period Calculator</h1>
+      <p class="subtitle">Model your 25-year solar cashflow, break-even year, utility inflation savings, and environmental impact with instant visual projections.</p>
+      <div class="trust-badges">
+        <span class="trust-badge">✓ 25-Year Cashflow Chart</span>
+        <span class="trust-badge">✓ Utility Inflation Modeling</span>
+        <span class="trust-badge">✓ 0.5%/yr Degradation</span>
+        <span class="trust-badge">✓ CSV Schedule Export</span>
+      </div>
+    </section>
+
+    <div class="calc-layout">
+      <section class="card" aria-label="Solar Inputs">
+        <div class="card-header">
+          <h2 class="card-title">System &amp; Utility Assumptions</h2>
+          <button type="button" class="btn" id="reset-btn">Reset</button>
+        </div>
+
+        <div class="preset-bar" aria-label="Scenario Presets">
+          <button type="button" class="preset-btn" data-preset="avg">Average US Home (8 kW)</button>
+          <button type="button" class="preset-btn" data-preset="high">High-Bill Home (12 kW)</button>
+          <button type="button" class="preset-btn" data-preset="sunny">Sunny Belt (9 kW · $0.28/kWh)</button>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="monthly-bill">Current Monthly Electric Bill</label>
+            <div class="input-wrap has-prefix">
+              <span class="input-prefix">$</span>
+              <input type="number" id="monthly-bill" min="20" step="10" value="220">
+            </div>
+            <input type="range" id="monthly-bill-range" min="50" max="800" step="10" value="220" aria-label="Monthly electric bill slider">
+          </div>
+
+          <div class="field">
+            <label for="system-kw">System Size (kW) <span class="hint" id="kw-hint">8.0 kW</span></label>
+            <div class="input-wrap has-suffix">
+              <input type="number" id="system-kw" min="1" max="50" step="0.5" value="8.0">
+              <span class="input-suffix">kW</span>
+            </div>
+            <input type="range" id="system-kw-range" min="2" max="25" step="0.5" value="8.0" aria-label="System size slider">
+          </div>
+
+          <div class="field">
+            <label for="cost-watt">Installed Cost / Watt <span class="hint">US avg ~$2.85/W</span></label>
+            <div class="input-wrap has-prefix">
+              <span class="input-prefix">$</span>
+              <input type="number" id="cost-watt" min="1" max="6" step="0.05" value="2.85">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="incentive-pct">Tax Credit / Rebates (%)</label>
+            <div class="input-wrap has-suffix">
+              <input type="number" id="incentive-pct" min="0" max="70" step="1" value="30">
+              <span class="input-suffix">%</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="elec-rate">Electricity Rate ($/kWh)</label>
+            <div class="input-wrap has-prefix">
+              <span class="input-prefix">$</span>
+              <input type="number" id="elec-rate" min="0.05" max="0.80" step="0.01" value="0.18">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="sun-hours">Peak Sun Hours / Day</label>
+            <input type="number" id="sun-hours" min="2" max="8" step="0.1" value="4.6">
+          </div>
+
+          <div class="field">
+            <label for="util-inflation">Utility Rate Inflation (%/yr)</label>
+            <div class="input-wrap has-suffix">
+              <input type="number" id="util-inflation" min="0" max="12" step="0.5" value="3.5">
+              <span class="input-suffix">%</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="degradation">Annual Panel Degradation (%)</label>
+            <div class="input-wrap has-suffix">
+              <input type="number" id="degradation" min="0" max="2" step="0.1" value="0.5">
+              <span class="input-suffix">%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="share-btn">🔗 Copy Share Link</button>
+          <button type="button" class="btn" id="export-csv-btn">⬇ Export 25-Yr CSV</button>
+          <button type="button" class="btn" onclick="window.print()">🖨 Print / PDF</button>
+        </div>
+      </section>
+
+      <aside class="results-sticky" aria-label="Solar ROI Results">
+        <div class="kpi-hero">
+          <div class="kpi-label">Estimated Payback Period</div>
+          <div class="kpi-value tnum" id="res-payback">0.0 Years</div>
+          <div class="kpi-sub tnum" id="res-net-profit">25-Year Net Profit: $0</div>
+
+          <div class="kpi-grid">
+            <div class="kpi-mini">
+              <div class="label">Net System Cost</div>
+              <div class="val tnum" id="res-net-cost">$0</div>
+            </div>
+            <div class="kpi-mini">
+              <div class="label">25-Year ROI</div>
+              <div class="val tnum" style="color:var(--success);" id="res-roi">0%</div>
+            </div>
+            <div class="kpi-mini">
+              <div class="label">Year 1 Savings</div>
+              <div class="val tnum" id="res-yr1">$0</div>
+            </div>
+            <div class="kpi-mini">
+              <div class="label">CO₂ Offset / Year</div>
+              <div class="val tnum" id="res-co2">0 tons</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom:8px;">25-Year Cumulative Cashflow</h3>
+          <div id="chart-wrap" style="width:100%;height:190px;"></div>
+          <ul class="breakdown-list" style="margin-top:10px;">
+            <li><span>Gross System Price</span><strong class="tnum" id="bk-gross">$0</strong></li>
+            <li><span>Incentives &amp; Rebates</span><strong class="tnum" style="color:var(--success);" id="bk-incentive">-$0</strong></li>
+            <li><span>Year 1 Production</span><strong class="tnum" id="bk-kwh">0 kWh</strong></li>
+          </ul>
+        </div>
+
+        <!-- SWAP FOR ADSENSE / MEDIAVINE 300x250 -->
+        <a href="/compound-interest-fire-calculator/" class="ad-slot ad-slot-rect house-ad" aria-label="Solar Savings vs. Index Investing">
+          <span class="house-ad-badge">ROI Comparison</span>
+          <h4>Solar Savings vs. Index Investing</h4>
+          <p>Compare your 25-year solar return against investing the same upfront capital in our Compound Interest Calculator.</p>
+          <span class="house-ad-cta">Compare Returns →</span>
+        </a>
+
+        <div class="source-note">
+          <strong>Engineering Assumptions:</strong> Models an 82% system performance ratio (18% inverter/wiring/temperature derate) and EPA-aligned CO₂ grid offset factor (0.85 lbs CO₂/kWh).
+        </div>
+      </aside>
+    </div>
+
+    <section class="card" style="margin-top:28px;">
+      <div class="card-header">
+        <h2 class="card-title">25-Year Solar Savings &amp; Cashflow Schedule</h2>
+        <span class="hint">Includes annual utility rate inflation and panel degradation</span>
+      </div>
+      <div class="table-wrap" style="max-height:360px;overflow-y:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Year</th>
+              <th>Est. Production (kWh)</th>
+              <th>Utility Rate ($/kWh)</th>
+              <th>Annual Savings</th>
+              <th>Cumulative Cashflow</th>
+            </tr>
+          </thead>
+          <tbody id="solar-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SWAP FOR ADSENSE / MEDIAVINE 728x90 -->
+    <a href="/freelance-tax-calculator/" class="ad-slot ad-slot-banner house-ad house-ad-banner" aria-label="Estimate Your 2026 Federal & Self-Employment Taxes">
+      <div>
+        <span class="house-ad-badge" style="margin-bottom:4px;display:inline-block;">2026 Tax Planning</span>
+        <h4 style="margin:2px 0 4px;">Estimate Your 2026 Federal & Self-Employment Taxes</h4>
+        <p>Model deductions, 20% QBI savings, and Form 1040-ES quarterly payments in seconds.</p>
+      </div>
+      <span class="house-ad-cta">Open Tax Calculator →</span>
+    </a>
+
+    <section class="editorial">
+      <article>
+        <h2>How Solar ROI &amp; Payback Period Are Calculated</h2>
+        <p>A solar panel system is an upfront capital investment that generates tax-free electricity savings every month for 25+ years. Your <strong>payback period</strong> is the exact year when cumulative electricity bill savings exceed your net out-of-pocket installation cost.</p>
+
+        <div class="formula-box">
+          Net Cost = (System Watts × Cost/Watt) × (1 − Incentive %)<br>
+          Year N Production = System kW × Peak Sun Hours × 365 × 0.82 (System Efficiency) × (1 − Degradation)^(N−1)<br>
+          Year N Savings = min(Annual Bill with Inflation, Year N Production × Inflated Utility Rate)
+        </div>
+
+        <h3>Why Utility Inflation Accelerates Solar Payback</h3>
+        <p>Even if your local utility raises electricity rates by 3.5% annually, your solar system locks in a fixed cost per kilowatt-hour. Over 25 years, compounded utility inflation significantly increases the value of every kWh your roof generates.</p>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>What is the 0.82 system efficiency factor?</summary>
+            <p>Real-world solar arrays experience minor losses from inverter conversion, wiring, shading, and temperature—commonly called a 14%–18% derate factor (82% performance ratio).</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does solar increase home resale value?</summary>
+            <p>Studies consistently show owned solar systems add roughly 3% to 4% to home resale value while lowering monthly carrying costs.</p>
+          </details>
+        </div>
+      </article>
+    </section>
+  </main>
+
+
+
+  
+
+  <footer class="site-footer">
+<div class="footer-inner">
+      <div><a class="brand" href="/" style="margin-bottom:10px;">
+        <svg class="brand-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true" style="width:28px;height:28px;">
+          <defs><linearGradient id="cl-gf" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#047857"/></linearGradient></defs>
+          <rect width="64" height="64" rx="16" fill="url(#cl-gf)"/>
+          <rect x="14" y="14" width="36" height="36" rx="8" stroke="#fff" stroke-width="3.5" stroke-opacity="0.92"/>
+          <path d="M22 25h20M22 33h10M22 41h10" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+          <rect x="37" y="31" width="6" height="12" rx="2" fill="#34d399"/>
+        </svg>
+        CalcBase
+      </a><p>Independent, client-side financial, tax, clean-energy, and AI cost calculators engineered for speed and transparency.</p></div>
+      <div>
+                <h4>Calculators</h4>
+        <ul>
+          <li><a href="/mortgage-loan-calculator/">Mortgage &amp; Loan Calculator</a></li>
+          <li><a href="/salary-hourly-converter/">Salary &amp; Hourly Converter</a></li>
+          <li><a href="/debt-payoff-calculator/">Debt Payoff Calculator</a></li>
+          <li><a href="/freelance-tax-calculator/">Freelance Tax Calculator</a></li>
+          <li><a href="/compound-interest-fire-calculator/">Compound Interest &amp; FIRE</a></li>
+          <li><a href="/calorie-macro-calculator/">Calorie &amp; Macro Planner</a></li>
+          <li><a href="/solar-roi-calculator/">Solar ROI Calculator</a></li>
+          <li><a href="/ai-token-cost-calculator/">AI Token Cost Calculator</a></li>
+          <li><a href="/saas-unit-economics-calculator/">SaaS Unit Economics</a></li>
+          <li><a href="/adsense-mediavine-rpm-calculator/">AdSense &amp; Mediavine RPM</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Standards</h4>
+        <ul>
+          <li><a href="/about/">About &amp; Methodology</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal &amp; Support</h4>
+        <ul>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/contact/">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-disclaimer">
+      <strong>Solar Estimate Disclaimer:</strong> Actual solar production and payback depend on roof pitch, azimuth, shading, local utility net-metering tariffs, and available incentives. Verify with a licensed solar engineer.
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CalcBase. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script src="/assets/common.js"></script>
+  <script>
+    (function () {
+      const DEFAULTS = { bill: 220, kw: 8.0, cpw: 2.85, inc: 30, rate: 0.18, sun: 4.6, inf: 3.5, deg: 0.5 };
+      let state = CalcUI.loadStateFromUrl(DEFAULTS);
+
+      const els = {
+        bill: document.getElementById('monthly-bill'),
+        billR: document.getElementById('monthly-bill-range'),
+        kw: document.getElementById('system-kw'),
+        kwR: document.getElementById('system-kw-range'),
+        cpw: document.getElementById('cost-watt'),
+        inc: document.getElementById('incentive-pct'),
+        rate: document.getElementById('elec-rate'),
+        sun: document.getElementById('sun-hours'),
+        inf: document.getElementById('util-inflation'),
+        deg: document.getElementById('degradation')
+      };
+
+      function applyInputs() {
+        els.bill.value = state.bill; els.billR.value = Math.min(800, state.bill);
+        els.kw.value = state.kw; els.kwR.value = Math.min(25, state.kw);
+        els.cpw.value = state.cpw;
+        els.inc.value = state.inc;
+        els.rate.value = state.rate;
+        els.sun.value = state.sun;
+        els.inf.value = state.inf;
+        els.deg.value = state.deg;
+      }
+
+      function renderChart(points) {
+        const wrap = document.getElementById('chart-wrap');
+        const w = 360, h = 180, pad = 26;
+        const minY = Math.min(...points, 0);
+        const maxY = Math.max(...points, 1000);
+        const spanY = maxY - minY || 1;
+        const x = (i) => pad + (i / (points.length - 1)) * (w - pad * 2);
+        const y = (v) => h - pad - ((v - minY) / spanY) * (h - pad * 2);
+        const zeroY = y(0);
+        const path = points.map((v, i) => `${i === 0 ? 'M' : 'L'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+
+        wrap.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="100%" role="img" aria-label="25 year cumulative cashflow chart">
+          <line x1="${pad}" y1="${zeroY.toFixed(1)}" x2="${w - pad}" y2="${zeroY.toFixed(1)}" stroke="var(--border-strong)" stroke-dasharray="4 3" />
+          <path d="${path}" fill="none" stroke="var(--success)" stroke-width="2.5" stroke-linecap="round" />
+          <text x="${pad}" y="14" font-size="10" fill="var(--text-subtle)">${CalcUI.fmtCurrency(maxY)}</text>
+          <text x="${pad}" y="${h - 6}" font-size="10" fill="var(--text-subtle)">Yr 0 (${CalcUI.fmtCurrency(minY)})</text>
+          <text x="${w - pad - 30}" y="${h - 6}" font-size="10" fill="var(--text-subtle)">Yr 25</text>
+        </svg>`;
+      }
+
+      let latestRows = [];
+      function render() {
+        const grossCost = state.kw * 1000 * state.cpw;
+        const incentiveAmt = grossCost * (state.inc / 100);
+        const netCost = Math.max(0, grossCost - incentiveAmt);
+        const baseKwh = state.kw * state.sun * 365 * 0.82;
+
+        let cum = -netCost;
+        let paybackYear = null;
+        const points = [cum];
+        let yr1Savings = 0;
+        latestRows = [['Year', 'Production (kWh)', 'Utility Rate ($/kWh)', 'Annual Savings ($)', 'Cumulative Cashflow ($)']];
+        const tbody = document.getElementById('solar-body');
+        let html = '';
+
+        for (let yr = 1; yr <= 25; yr++) {
+          const prod = baseKwh * Math.pow(1 - state.deg / 100, yr - 1);
+          const utilRate = state.rate * Math.pow(1 + state.inf / 100, yr - 1);
+          const annualBill = state.bill * 12 * Math.pow(1 + state.inf / 100, yr - 1);
+          const savings = Math.min(annualBill, prod * utilRate);
+          if (yr === 1) yr1Savings = savings;
+          const prevCum = cum;
+          cum += savings;
+          if (paybackYear === null && cum >= 0 && savings > 0) {
+            paybackYear = (yr - 1) + Math.abs(prevCum) / savings;
+          }
+          points.push(cum);
+          latestRows.push([yr, Math.round(prod), utilRate.toFixed(3), savings.toFixed(0), cum.toFixed(0)]);
+          html += `<tr>
+            <td>Year ${yr}</td>
+            <td class="tnum">${CalcUI.fmtNum(prod)}</td>
+            <td class="tnum">$${utilRate.toFixed(3)}</td>
+            <td class="tnum">${CalcUI.fmtCurrency(savings)}</td>
+            <td class="tnum" style="color:${cum >= 0 ? 'var(--success)' : 'var(--danger)'};font-weight:600;">${CalcUI.fmtCurrency(cum)}</td>
+          </tr>`;
+        }
+        tbody.innerHTML = html;
+
+        const roiPct = netCost > 0 ? (cum / netCost) * 100 : 0;
+        const co2Tons = (baseKwh * 0.000386); // ~0.85 lbs CO2/kWh -> short tons
+
+        document.getElementById('kw-hint').textContent = `${state.kw.toFixed(1)} kW`;
+        document.getElementById('res-payback').textContent = paybackYear ? `${paybackYear.toFixed(1)} Years` : '> 25 Years';
+        document.getElementById('res-net-profit').textContent = `25-Year Net Profit: ${CalcUI.fmtCurrency(cum)}`;
+        document.getElementById('res-net-cost').textContent = CalcUI.fmtCurrency(netCost);
+        document.getElementById('res-roi').textContent = `${roiPct.toFixed(0)}%`;
+        document.getElementById('res-yr1').textContent = CalcUI.fmtCurrency(yr1Savings);
+        document.getElementById('res-co2').textContent = `${co2Tons.toFixed(1)} tons`;
+
+        document.getElementById('bk-gross').textContent = CalcUI.fmtCurrency(grossCost);
+        document.getElementById('bk-incentive').textContent = `-${CalcUI.fmtCurrency(incentiveAmt)}`;
+        document.getElementById('bk-kwh').textContent = `${CalcUI.fmtNum(baseKwh)} kWh`;
+
+        renderChart(points);
+        CalcUI.syncStateToUrl(state);
+      }
+
+      function bindPair(numEl, rangeEl, key) {
+        const update = (v) => {
+          state[key] = Math.max(0, parseFloat(v) || 0);
+          numEl.value = state[key];
+          if (rangeEl) rangeEl.value = state[key];
+          render();
+        };
+        numEl.addEventListener('input', () => update(numEl.value));
+        rangeEl?.addEventListener('input', () => update(rangeEl.value));
+      }
+
+      bindPair(els.bill, els.billR, 'bill');
+      bindPair(els.kw, els.kwR, 'kw');
+      bindPair(els.cpw, null, 'cpw');
+      bindPair(els.inc, null, 'inc');
+      bindPair(els.rate, null, 'rate');
+      bindPair(els.sun, null, 'sun');
+      bindPair(els.inf, null, 'inf');
+      bindPair(els.deg, null, 'deg');
+
+      document.getElementById('reset-btn').addEventListener('click', () => { state = { ...DEFAULTS }; applyInputs(); render(); });
+
+      const PRESETS = {
+        avg: { bill: 220, kw: 8.0, cpw: 2.85, inc: 30, rate: 0.18, sun: 4.6, inf: 3.5, deg: 0.5 },
+        high: { bill: 380, kw: 12.0, cpw: 2.75, inc: 30, rate: 0.22, sun: 4.8, inf: 4.0, deg: 0.5 },
+        sunny: { bill: 290, kw: 9.0, cpw: 2.80, inc: 30, rate: 0.28, sun: 5.8, inf: 4.5, deg: 0.4 }
+      };
+      document.querySelectorAll('[data-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state = { ...state, ...PRESETS[btn.dataset.preset] };
+          applyInputs();
+          render();
+        });
+      });
+      document.getElementById('share-btn').addEventListener('click', () => CalcUI.copyShareUrl());
+      document.getElementById('export-csv-btn').addEventListener('click', () => CalcUI.downloadCSV('solar-25-year-cashflow.csv', latestRows));
+
+      applyInputs();
+      render();
+    })();
+  </script>
+</body>
+</html>
