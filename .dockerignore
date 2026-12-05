@@ -1,8 +1,0 @@
-.git
-.gitignore
-Dockerfile
-docker-compose.yml
-.dockerignore
-nginx.conf
-README.md
-*.log

@@ -1,7 +1,0 @@
-services:
-  calcbase:
-    build: .
-    container_name: calcbase-web
-    restart: unless-stopped
-    ports:
-      - "${PORT:-8080}:80"
