@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://calcbase.com/sitemap.xml
+Sitemap: https://calcbase.site/sitemap.xml
