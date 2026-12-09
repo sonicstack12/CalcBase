@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="keywords" content="images to pdf, jpg to pdf, png to pdf, pdf to jpg, pdf to png zip, scan to pdf camera, free offline pdf converter">
+  <meta name="description" content="Convert JPG, PNG, and WebP images to A4/Letter PDF, export PDF pages to high-DPI images in a ZIP, or scan documents with your camera—100% locally in your browser.">
+  <title>Images to PDF, PDF to Images (.ZIP) &amp; Scan to PDF | CalcBase</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://calcbase.site/pdf-tools/images-scan-pdf/">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Images to PDF, PDF to Images & Scan to PDF",
+    "url": "https://calcbase.site/pdf-tools/images-scan-pdf/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to tool</a>
+  <div class="top-strip"><div class="top-strip-inner"><span>100% Client-Side Processing · Zero Server Uploads</span><span><a href="/pdf-tools/">← All PDF Tools</a></span></div></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs><linearGradient id="cl-g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#047857"/></linearGradient></defs>
+          <rect width="64" height="64" rx="16" fill="url(#cl-g)"/>
+          <rect x="14" y="14" width="36" height="36" rx="8" stroke="#fff" stroke-width="3.5" stroke-opacity="0.92"/>
+          <path d="M22 25h20M22 33h10M22 41h10" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+          <rect x="37" y="31" width="6" height="12" rx="2" fill="#34d399"/>
+        </svg>
+        CalcBase <span class="brand-tag">PDF</span>
+      </a>
+      <nav id="primary-nav" class="nav-links" aria-label="Primary">
+        <a href="/pdf-tools/merge-split-organize/">Merge &amp; Split</a>
+        <a href="/pdf-tools/esign-redact-security/">eSign &amp; Redact</a>
+        <a href="/pdf-tools/images-scan-pdf/" class="active">Images &amp; Scan</a>
+        <a href="/pdf-tools/office-data-pdf/">Office &amp; Data</a>
+        <a href="/pdf-tools/optimize-compare-pdf/">Compress &amp; Diff</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button">🌙 Dark</button>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-expanded="false">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/pdf-tools/">PDF Tools</a> <span>/</span> <span>Images &amp; Scan</span></nav>
+    <section class="page-hero">
+      <h1>Images to PDF, PDF to Images (.ZIP) &amp; Scan to PDF</h1>
+      <p class="subtitle">Convert photos to A4/Letter PDFs, export PDF pages to high-DPI JPG/PNG/WebP images, or scan documents using your camera.</p>
+    </section>
+
+    <div class="tab-bar" role="tablist">
+      <button class="tab-btn active" data-tab="img2pdf">Images to PDF</button>
+      <button class="tab-btn" data-tab="pdf2img">PDF to Images (.zip)</button>
+      <button class="tab-btn" data-tab="scan">Scan to PDF (Camera)</button>
+    </div>
+
+    <section class="card tab-panel active" data-panel="img2pdf">
+      <h2 class="card-title" style="margin-bottom:12px;">Convert JPG / PNG / WebP to PDF</h2>
+      <div class="dropzone" id="i2p-zone">
+        <input type="file" id="i2p-input" accept="image/png,image/jpeg,image/webp" multiple>
+        <strong id="i2p-label">Drop images here or click to select</strong>
+      </div>
+      <div class="form-grid" style="margin-top:16px;">
+        <div class="field"><label for="i2p-size">Page Size</label><select id="i2p-size"><option value="a4">A4 (595×842 pt)</option><option value="letter">US Letter (612×792 pt)</option></select></div>
+        <div class="field"><label for="i2p-orient">Orientation</label><select id="i2p-orient"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></div>
+      </div>
+      <div class="btn-row"><button type="button" class="btn btn-primary" id="i2p-btn">Create &amp; Download PDF</button></div>
+    </section>
+
+    <section class="card tab-panel" data-panel="pdf2img">
+      <h2 class="card-title" style="margin-bottom:12px;">Export PDF Pages to High-DPI Images (.ZIP)</h2>
+      <div class="dropzone" id="p2i-zone">
+        <input type="file" id="p2i-input" accept="application/pdf">
+        <strong id="p2i-label">Drop a PDF file here or click to select</strong>
+      </div>
+      <div class="form-grid" style="margin-top:16px;">
+        <div class="field"><label for="p2i-fmt">Image Format</label><select id="p2i-fmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div>
+        <div class="field"><label for="p2i-scale">Resolution Scale</label><select id="p2i-scale"><option value="1.5">Standard (1.5×)</option><option value="2" selected>High-DPI (2×)</option></select></div>
+      </div>
+      <div class="btn-row"><button type="button" class="btn btn-primary" id="p2i-btn">Render &amp; Download .ZIP</button></div>
+    </section>
+
+    <section class="card tab-panel" data-panel="scan">
+      <h2 class="card-title" style="margin-bottom:12px;">Scan Document with Camera</h2>
+      <div class="btn-row" style="margin-top:0;margin-bottom:14px;">
+        <button type="button" class="btn btn-primary" id="cam-start">Start Camera</button>
+        <button type="button" class="btn" id="cam-snap">Capture Page (B&amp;W Scan)</button>
+        <button type="button" class="btn" id="cam-pdf">Save Captured Pages as PDF</button>
+      </div>
+      <video id="cam-video" autoplay playsinline style="width:100%;max-height:360px;background:#000;border-radius:8px;"></video>
+      <div id="cam-count" class="hint" style="margin-top:8px;">0 pages captured</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-bottom"><span>© 2026 CalcBase.</span><span><a href="/pdf-tools/">All PDF Tools</a> · <a href="/privacy-policy/">Privacy Policy</a></span></div>
+  </footer>
+
+  <script src="/assets/common.js"></script>
+  <script src="/assets/pdf-common.js"></script>
+  <script>
+    (function () {
+      PdfTools.initPdfJs();
+      PdfTools.bindTabs();
+      const { PDFDocument } = PDFLib;
+
+      let imgFiles = [];
+      PdfTools.bindDropzone(document.getElementById('i2p-zone'), document.getElementById('i2p-input'), (files) => {
+        imgFiles = files;
+        document.getElementById('i2p-label').textContent = `${imgFiles.length} image(s) selected`;
+      });
+      document.getElementById('i2p-btn').addEventListener('click', async () => {
+        if (!imgFiles.length) return CalcUI.toast('Select images first');
+        const doc = await PDFDocument.create();
+        const isA4 = document.getElementById('i2p-size').value === 'a4';
+        const isLand = document.getElementById('i2p-orient').value === 'landscape';
+        const pw = isLand ? (isA4 ? 842 : 792) : (isA4 ? 595 : 612);
+        const ph = isLand ? (isA4 ? 595 : 612) : (isA4 ? 842 : 792);
+        for (const f of imgFiles) {
+          const bmp = await createImageBitmap(f);
+          const c = document.createElement('canvas');
+          c.width = bmp.width; c.height = bmp.height;
+          c.getContext('2d').drawImage(bmp, 0, 0);
+          const jpgBytes = await (await fetch(c.toDataURL('image/jpeg', 0.92))).arrayBuffer();
+          const img = await doc.embedJpg(jpgBytes);
+          const page = doc.addPage([pw, ph]);
+          const margin = 24;
+          const scale = Math.min((pw - margin * 2) / img.width, (ph - margin * 2) / img.height);
+          const w = img.width * scale, h = img.height * scale;
+          page.drawImage(img, { x: (pw - w) / 2, y: (ph - h) / 2, width: w, height: h });
+        }
+        PdfTools.downloadBytes(await doc.save(), 'images-to-pdf.pdf');
+      });
+
+      let p2iFile = null;
+      PdfTools.bindDropzone(document.getElementById('p2i-zone'), document.getElementById('p2i-input'), (files) => {
+        p2iFile = files[0];
+        document.getElementById('p2i-label').textContent = `Loaded: ${p2iFile.name}`;
+      });
+      document.getElementById('p2i-btn').addEventListener('click', async () => {
+        if (!p2iFile) return CalcUI.toast('Select a PDF first');
+        const fmt = document.getElementById('p2i-fmt').value;
+        const ext = fmt.split('/')[1];
+        const scale = parseFloat(document.getElementById('p2i-scale').value) || 2;
+        const pdfDoc = await pdfjsLib.getDocument({ data: await p2iFile.arrayBuffer() }).promise;
+        const zip = new JSZip();
+        for (let i = 1; i <= pdfDoc.numPages; i++) {
+          const page = await pdfDoc.getPage(i);
+          const vp = page.getViewport({ scale });
+          const c = document.createElement('canvas');
+          c.width = vp.width; c.height = vp.height;
+          await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+          const blob = await new Promise((res) => c.toBlob(res, fmt, 0.92));
+          zip.file(`page-${i}.${ext}`, blob);
+        }
+        PdfTools.downloadBlob(await zip.generateAsync({ type: 'blob' }), 'pdf-images.zip');
+      });
+
+      const video = document.getElementById('cam-video');
+      const captured = [];
+      document.getElementById('cam-start').addEventListener('click', async () => {
+        try {
+          video.srcObject = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+        } catch (e) { CalcUI.toast('Camera permission denied or unavailable'); }
+      });
+      document.getElementById('cam-snap').addEventListener('click', () => {
+        if (!video.videoWidth) return CalcUI.toast('Start camera first');
+        const c = document.createElement('canvas');
+        c.width = video.videoWidth; c.height = video.videoHeight;
+        const ctx = c.getContext('2d');
+        ctx.filter = 'grayscale(100%) contrast(140%)';
+        ctx.drawImage(video, 0, 0);
+        captured.push(c.toDataURL('image/jpeg', 0.9));
+        document.getElementById('cam-count').textContent = `${captured.length} page(s) captured`;
+      });
+      document.getElementById('cam-pdf').addEventListener('click', async () => {
+        if (!captured.length) return CalcUI.toast('Capture at least 1 page');
+        const doc = await PDFDocument.create();
+        for (const url of captured) {
+          const img = await doc.embedJpg(await (await fetch(url)).arrayBuffer());
+          const p = doc.addPage([img.width, img.height]);
+          p.drawImage(img, { x: 0, y: 0, width: img.width, height: img.height });
+        }
+        PdfTools.downloadBytes(await doc.save(), 'scanned-document.pdf');
+      });
+    })();
+  </script>
+</body>
+</html>

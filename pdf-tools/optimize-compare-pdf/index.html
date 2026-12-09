@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="keywords" content="compress pdf free, reduce pdf size, pdf to grayscale, black and white pdf, compare two pdfs, visual pdf diff">
+  <meta name="description" content="Compress PDF file size, convert color PDFs to ink-saving grayscale, and visually compare two PDFs side-by-side—100% locally in your browser.">
+  <title>Compress PDF, Grayscale &amp; Visual Diff Compare | CalcBase</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://calcbase.site/pdf-tools/optimize-compare-pdf/">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Compress PDF, Grayscale & Visual Diff",
+    "url": "https://calcbase.site/pdf-tools/optimize-compare-pdf/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to tool</a>
+  <div class="top-strip"><div class="top-strip-inner"><span>100% Client-Side Processing · Zero Server Uploads</span><span><a href="/pdf-tools/">← All PDF Tools</a></span></div></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs><linearGradient id="cl-g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#047857"/></linearGradient></defs>
+          <rect width="64" height="64" rx="16" fill="url(#cl-g)"/>
+          <rect x="14" y="14" width="36" height="36" rx="8" stroke="#fff" stroke-width="3.5" stroke-opacity="0.92"/>
+          <path d="M22 25h20M22 33h10M22 41h10" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+          <rect x="37" y="31" width="6" height="12" rx="2" fill="#34d399"/>
+        </svg>
+        CalcBase <span class="brand-tag">PDF</span>
+      </a>
+      <nav id="primary-nav" class="nav-links" aria-label="Primary">
+        <a href="/pdf-tools/merge-split-organize/">Merge &amp; Split</a>
+        <a href="/pdf-tools/esign-redact-security/">eSign &amp; Redact</a>
+        <a href="/pdf-tools/images-scan-pdf/">Images &amp; Scan</a>
+        <a href="/pdf-tools/office-data-pdf/">Office &amp; Data</a>
+        <a href="/pdf-tools/optimize-compare-pdf/" class="active">Compress &amp; Diff</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button">🌙 Dark</button>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-expanded="false">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/pdf-tools/">PDF Tools</a> <span>/</span> <span>Optimize &amp; Compare</span></nav>
+    <section class="page-hero">
+      <h1>Compress PDF, Grayscale &amp; Visual PDF Diff</h1>
+      <p class="subtitle">Reduce PDF file size, convert color documents to ink-saving grayscale, or highlight pixel differences between two PDF versions.</p>
+    </section>
+
+    <div class="tab-bar" role="tablist">
+      <button class="tab-btn active" data-tab="compress">Compress PDF</button>
+      <button class="tab-btn" data-tab="gray">PDF to Grayscale</button>
+      <button class="tab-btn" data-tab="diff">Compare Two PDFs</button>
+    </div>
+
+    <section class="card tab-panel active" data-panel="compress">
+      <h2 class="card-title" style="margin-bottom:12px;">Compress PDF (Client-Side Re-encoding)</h2>
+      <div class="dropzone" id="cmp-zone"><input type="file" id="cmp-input" accept="application/pdf"><strong id="cmp-label">Drop PDF to compress</strong></div>
+      <div class="field" style="margin-top:16px;max-width:320px;">
+        <label for="cmp-preset">Compression Preset</label>
+        <select id="cmp-preset">
+          <option value="0.75">Low Compression (High Quality)</option>
+          <option value="0.55" selected>Balanced (Recommended)</option>
+          <option value="0.35">High Compression (Smallest Size)</option>
+        </select>
+      </div>
+      <div class="btn-row"><button type="button" class="btn btn-primary" id="cmp-btn">Compress &amp; Download PDF</button></div>
+    </section>
+
+    <section class="card tab-panel" data-panel="gray">
+      <h2 class="card-title" style="margin-bottom:12px;">Convert PDF to Black &amp; White / Grayscale</h2>
+      <div class="dropzone" id="gr-zone"><input type="file" id="gr-input" accept="application/pdf"><strong id="gr-label">Drop PDF to convert to grayscale</strong></div>
+      <div class="btn-row"><button type="button" class="btn btn-primary" id="gr-btn">Convert &amp; Download Grayscale PDF</button></div>
+    </section>
+
+    <section class="card tab-panel" data-panel="diff">
+      <h2 class="card-title" style="margin-bottom:12px;">Visual PDF Diff (Highlight Changes in Red)</h2>
+      <div class="form-grid">
+        <div class="field"><label for="diff-a">Original PDF (A)</label><input type="file" id="diff-a" accept="application/pdf"></div>
+        <div class="field"><label for="diff-b">Modified PDF (B)</label><input type="file" id="diff-b" accept="application/pdf"></div>
+      </div>
+      <div class="btn-row"><button type="button" class="btn btn-primary" id="diff-btn">Compare Page 1</button></div>
+      <div class="canvas-stage" style="margin-top:14px;"><canvas id="diff-stage"></canvas></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-bottom"><span>© 2026 CalcBase.</span><span><a href="/pdf-tools/">All PDF Tools</a> · <a href="/privacy-policy/">Privacy Policy</a></span></div>
+  </footer>
+
+  <script src="/assets/common.js"></script>
+  <script src="/assets/pdf-common.js"></script>
+  <script>
+    (function () {
+      PdfTools.initPdfJs();
+      PdfTools.bindTabs();
+      const { PDFDocument } = PDFLib;
+
+      async function rasterRebuild(file, quality, grayscale) {
+        const pdfDoc = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+        const out = await PDFDocument.create();
+        for (let i = 1; i <= pdfDoc.numPages; i++) {
+          const page = await pdfDoc.getPage(i);
+          const vp = page.getViewport({ scale: 1.4 });
+          const c = document.createElement('canvas');
+          c.width = vp.width; c.height = vp.height;
+          const ctx = c.getContext('2d');
+          if (grayscale) ctx.filter = 'grayscale(100%)';
+          await page.render({ canvasContext: ctx, viewport: vp }).promise;
+          const jpg = await out.embedJpg(await (await fetch(c.toDataURL('image/jpeg', quality))).arrayBuffer());
+          const p = out.addPage([vp.width, vp.height]);
+          p.drawImage(jpg, { x: 0, y: 0, width: vp.width, height: vp.height });
+        }
+        return await out.save();
+      }
+
+      let cmpFile = null;
+      PdfTools.bindDropzone(document.getElementById('cmp-zone'), document.getElementById('cmp-input'), (f) => {
+        cmpFile = f[0]; document.getElementById('cmp-label').textContent = `${cmpFile.name} (${PdfTools.fmtBytes(cmpFile.size)})`;
+      });
+      document.getElementById('cmp-btn').addEventListener('click', async () => {
+        if (!cmpFile) return CalcUI.toast('Select a PDF first');
+        const q = parseFloat(document.getElementById('cmp-preset').value) || 0.55;
+        PdfTools.downloadBytes(await rasterRebuild(cmpFile, q, false), 'compressed.pdf');
+      });
+
+      let grFile = null;
+      PdfTools.bindDropzone(document.getElementById('gr-zone'), document.getElementById('gr-input'), (f) => {
+        grFile = f[0]; document.getElementById('gr-label').textContent = grFile.name;
+      });
+      document.getElementById('gr-btn').addEventListener('click', async () => {
+        if (!grFile) return CalcUI.toast('Select a PDF first');
+        PdfTools.downloadBytes(await rasterRebuild(grFile, 0.8, true), 'grayscale.pdf');
+      });
+
+      document.getElementById('diff-btn').addEventListener('click', async () => {
+        const fA = document.getElementById('diff-a').files[0];
+        const fB = document.getElementById('diff-b').files[0];
+        if (!fA || !fB) return CalcUI.toast('Select both PDFs');
+        const [dA, dB] = await Promise.all([
+          pdfjsLib.getDocument({ data: await fA.arrayBuffer() }).promise,
+          pdfjsLib.getDocument({ data: await fB.arrayBuffer() }).promise
+        ]);
+        const [pA, pB] = await Promise.all([dA.getPage(1), dB.getPage(1)]);
+        const vp = pA.getViewport({ scale: 1.2 });
+        const cA = document.createElement('canvas'), cB = document.createElement('canvas');
+        cA.width = cB.width = vp.width; cA.height = cB.height = vp.height;
+        await Promise.all([
+          pA.render({ canvasContext: cA.getContext('2d'), viewport: vp }).promise,
+          pB.render({ canvasContext: cB.getContext('2d'), viewport: pB.getViewport({ scale: 1.2 }) }).promise
+        ]);
+        const imgA = cA.getContext('2d').getImageData(0, 0, vp.width, vp.height);
+        const imgB = cB.getContext('2d').getImageData(0, 0, vp.width, vp.height);
+        const stage = document.getElementById('diff-stage');
+        stage.width = vp.width; stage.height = vp.height;
+        const out = stage.getContext('2d').createImageData(vp.width, vp.height);
+        for (let i = 0; i < imgA.data.length; i += 4) {
+          const diff = Math.abs(imgA.data[i] - imgB.data[i]) + Math.abs(imgA.data[i + 1] - imgB.data[i + 1]) + Math.abs(imgA.data[i + 2] - imgB.data[i + 2]);
+          if (diff > 45) { out.data[i] = 220; out.data[i + 1] = 38; out.data[i + 2] = 38; out.data[i + 3] = 255; }
+          else { out.data[i] = imgB.data[i]; out.data[i + 1] = imgB.data[i + 1]; out.data[i + 2] = imgB.data[i + 2]; out.data[i + 3] = 255; }
+        }
+        stage.getContext('2d').putImageData(out, 0, 0);
+        CalcUI.toast('Visual diff rendered (changes highlighted in red)');
+      });
+    })();
+  </script>
+</body>
+</html>

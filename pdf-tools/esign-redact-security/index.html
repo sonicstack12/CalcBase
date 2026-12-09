@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="keywords" content="esign pdf free, sign pdf online without uploading, redact pdf free, flatten pdf, remove pdf metadata, sanitize pdf">
+  <meta name="description" content="eSign PDFs with a drawn or typed signature, permanently redact sensitive text with unrecoverable flattening, and strip hidden metadata—100% locally in your browser.">
+  <title>eSign, Redact, Flatten &amp; Strip Metadata PDF | CalcBase</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://calcbase.site/pdf-tools/esign-redact-security/">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "eSign, Redact & Sanitize PDF",
+    "url": "https://calcbase.site/pdf-tools/esign-redact-security/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to tool</a>
+  <div class="top-strip">
+    <div class="top-strip-inner">
+      <span>100% Client-Side PDF Processing · Zero Server Uploads</span>
+      <span><a href="/pdf-tools/">← All PDF Tools</a></span>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs><linearGradient id="cl-g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#047857"/></linearGradient></defs>
+          <rect width="64" height="64" rx="16" fill="url(#cl-g)"/>
+          <rect x="14" y="14" width="36" height="36" rx="8" stroke="#fff" stroke-width="3.5" stroke-opacity="0.92"/>
+          <path d="M22 25h20M22 33h10M22 41h10" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+          <rect x="37" y="31" width="6" height="12" rx="2" fill="#34d399"/>
+        </svg>
+        CalcBase <span class="brand-tag">PDF</span>
+      </a>
+      <nav id="primary-nav" class="nav-links" aria-label="Primary">
+        <a href="/pdf-tools/merge-split-organize/">Merge &amp; Split</a>
+        <a href="/pdf-tools/esign-redact-security/" class="active">eSign &amp; Redact</a>
+        <a href="/pdf-tools/images-scan-pdf/">Images &amp; Scan</a>
+        <a href="/pdf-tools/office-data-pdf/">Office &amp; Data</a>
+        <a href="/pdf-tools/optimize-compare-pdf/">Compress &amp; Diff</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button">🌙 Dark</button>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-expanded="false">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/pdf-tools/">PDF Tools</a> <span>/</span> <span>eSign, Redact &amp; Security</span></nav>
+
+    <section class="page-hero">
+      <h1>eSign, Redact &amp; Strip Metadata from PDF</h1>
+      <p class="subtitle">Sign contracts, permanently black-out sensitive info (flattened so text cannot be copied), and sanitize hidden document metadata—100% locally.</p>
+    </section>
+
+    <div class="tab-bar" role="tablist">
+      <button class="tab-btn active" data-tab="esign">eSign PDF</button>
+      <button class="tab-btn" data-tab="redact">Redact &amp; Flatten</button>
+      <button class="tab-btn" data-tab="meta">Strip Metadata</button>
+    </div>
+
+    <!-- 1. ESIGN -->
+    <section class="card tab-panel active" data-panel="esign">
+      <h2 class="card-title" style="margin-bottom:12px;">1. Create Signature &amp; Click Page to Place</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label>Draw Signature</label>
+          <canvas id="sig-pad" width="360" height="120" style="border:1px solid var(--border-strong);border-radius:8px;background:#fff;touch-action:none;cursor:crosshair;max-width:100%;"></canvas>
+          <div class="btn-row" style="margin-top:8px;">
+            <button type="button" class="btn" id="sig-clear">Clear Pad</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="sig-type">Or Type Signature</label>
+          <input type="text" id="sig-type" placeholder="Type your full name">
+          <button type="button" class="btn" id="sig-render-type" style="margin-top:8px;">Render Typed Signature</button>
+        </div>
+      </div>
+
+      <div class="dropzone" id="sign-zone" style="margin-top:16px;">
+        <input type="file" id="sign-input" accept="application/pdf">
+        <strong id="sign-label">Drop PDF to sign, then click anywhere on the page preview</strong>
+      </div>
+      <div class="canvas-stage" style="margin-top:14px;">
+        <canvas id="sign-stage"></canvas>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="sign-download">Download Signed PDF</button>
+      </div>
+    </section>
+
+    <!-- 2. REDACT -->
+    <section class="card tab-panel" data-panel="redact">
+      <h2 class="card-title" style="margin-bottom:12px;">Permanent Redaction (Draw Black Boxes &amp; Flatten)</h2>
+      <div class="dropzone" id="red-zone">
+        <input type="file" id="red-input" accept="application/pdf">
+        <strong id="red-label">Drop PDF here, then drag rectangles over sensitive text</strong>
+      </div>
+      <div class="canvas-stage" style="margin-top:14px;">
+        <canvas id="red-stage" style="cursor:crosshair;"></canvas>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="red-download">Flatten &amp; Download Redacted PDF</button>
+        <button type="button" class="btn" id="red-clear">Clear Boxes</button>
+      </div>
+    </section>
+
+    <!-- 3. STRIP METADATA -->
+    <section class="card tab-panel" data-panel="meta">
+      <h2 class="card-title" style="margin-bottom:12px;">Strip Hidden Metadata / Sanitize PDF</h2>
+      <div class="dropzone" id="meta-zone">
+        <input type="file" id="meta-input" accept="application/pdf">
+        <strong id="meta-label">Drop PDF to remove Author, Creator, Producer, Subject &amp; Keywords</strong>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="meta-btn">Sanitize &amp; Download PDF</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-bottom">
+      <span>© 2026 CalcBase.</span>
+      <span><a href="/pdf-tools/">All PDF Tools</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></span>
+    </div>
+  </footer>
+
+  <script src="/assets/common.js"></script>
+  <script src="/assets/pdf-common.js"></script>
+  <script>
+    (function () {
+      PdfTools.initPdfJs();
+      PdfTools.bindTabs();
+      const { PDFDocument } = PDFLib;
+
+      // 1. ESIGN
+      const sigPad = document.getElementById('sig-pad');
+      const sigCtx = sigPad.getContext('2d');
+      sigCtx.lineWidth = 2.5;
+      sigCtx.lineCap = 'round';
+      sigCtx.strokeStyle = '#0f172a';
+      let drawing = false;
+      const getPos = (c, e) => {
+        const r = c.getBoundingClientRect();
+        const pt = e.touches ? e.touches[0] : e;
+        return { x: (pt.clientX - r.left) * (c.width / r.width), y: (pt.clientY - r.top) * (c.height / r.height) };
+      };
+      sigPad.addEventListener('pointerdown', (e) => { drawing = true; const p = getPos(sigPad, e); sigCtx.beginPath(); sigCtx.moveTo(p.x, p.y); });
+      sigPad.addEventListener('pointermove', (e) => { if (!drawing) return; const p = getPos(sigPad, e); sigCtx.lineTo(p.x, p.y); sigCtx.stroke(); });
+      window.addEventListener('pointerup', () => { drawing = false; });
+      document.getElementById('sig-clear').addEventListener('click', () => sigCtx.clearRect(0, 0, sigPad.width, sigPad.height));
+      document.getElementById('sig-render-type').addEventListener('click', () => {
+        const name = document.getElementById('sig-type').value.trim();
+        if (!name) return;
+        sigCtx.clearRect(0, 0, sigPad.width, sigPad.height);
+        sigCtx.font = 'italic 38px Georgia, serif';
+        sigCtx.fillStyle = '#0f172a';
+        sigCtx.fillText(name, 20, 74);
+      });
+
+      let signBytes = null, signPt = null;
+      const signStage = document.getElementById('sign-stage');
+      async function drawSignPreview() {
+        const pdfDoc = await pdfjsLib.getDocument({ data: signBytes.slice(0) }).promise;
+        const page = await pdfDoc.getPage(1);
+        const vp = page.getViewport({ scale: 1.25 });
+        signStage.width = vp.width; signStage.height = vp.height;
+        await page.render({ canvasContext: signStage.getContext('2d'), viewport: vp }).promise;
+      }
+      PdfTools.bindDropzone(document.getElementById('sign-zone'), document.getElementById('sign-input'), async (files) => {
+        signBytes = new Uint8Array(await files[0].arrayBuffer());
+        document.getElementById('sign-label').textContent = `Loaded: ${files[0].name} (Click page below to place signature)`;
+        await drawSignPreview();
+      });
+      signStage.addEventListener('click', async (e) => {
+        if (!signBytes) return;
+        await drawSignPreview();
+        const p = getPos(signStage, e);
+        signPt = { xPct: p.x / signStage.width, yPct: p.y / signStage.height };
+        signStage.getContext('2d').drawImage(sigPad, p.x - 75, p.y - 25, 150, 50);
+        CalcUI.toast('Signature placed! Click Download Signed PDF.');
+      });
+      document.getElementById('sign-download').addEventListener('click', async () => {
+        if (!signBytes || !signPt) return CalcUI.toast('Load a PDF and click to place your signature first');
+        const doc = await PDFDocument.load(signBytes);
+        const pngBytes = await (await fetch(sigPad.toDataURL('image/png'))).arrayBuffer();
+        const sigImg = await doc.embedPng(pngBytes);
+        const page = doc.getPage(0);
+        const { width, height } = page.getSize();
+        const w = 140, h = 46;
+        page.drawImage(sigImg, { x: signPt.xPct * width - w / 2, y: height - signPt.yPct * height - h / 2, width: w, height: h });
+        PdfTools.downloadBytes(await doc.save(), 'signed-document.pdf');
+      });
+
+      // 2. REDACT & FLATTEN
+      let redBytes = null, redBoxes = [], redStart = null;
+      const redStage = document.getElementById('red-stage');
+      async function drawRedPreview() {
+        const pdfDoc = await pdfjsLib.getDocument({ data: redBytes.slice(0) }).promise;
+        const page = await pdfDoc.getPage(1);
+        const vp = page.getViewport({ scale: 1.25 });
+        redStage.width = vp.width; redStage.height = vp.height;
+        const ctx = redStage.getContext('2d');
+        await page.render({ canvasContext: ctx, viewport: vp }).promise;
+        ctx.fillStyle = '#000000';
+        redBoxes.forEach((b) => ctx.fillRect(b.x, b.y, b.w, b.h));
+      }
+      PdfTools.bindDropzone(document.getElementById('red-zone'), document.getElementById('red-input'), async (files) => {
+        redBytes = new Uint8Array(await files[0].arrayBuffer());
+        redBoxes = [];
+        document.getElementById('red-label').textContent = `Loaded: ${files[0].name} (Drag boxes over sensitive text)`;
+        await drawRedPreview();
+      });
+      redStage.addEventListener('pointerdown', (e) => { if (redBytes) redStart = getPos(redStage, e); });
+      redStage.addEventListener('pointerup', async (e) => {
+        if (!redStart) return;
+        const end = getPos(redStage, e);
+        redBoxes.push({ x: Math.min(redStart.x, end.x), y: Math.min(redStart.y, end.y), w: Math.abs(end.x - redStart.x), h: Math.abs(end.y - redStart.y) });
+        redStart = null;
+        await drawRedPreview();
+      });
+      document.getElementById('red-clear').addEventListener('click', () => { redBoxes = []; if (redBytes) drawRedPreview(); });
+      document.getElementById('red-download').addEventListener('click', async () => {
+        if (!redBytes) return CalcUI.toast('Load a PDF first');
+        const out = await PDFDocument.create();
+        const pngBytes = await (await fetch(redStage.toDataURL('image/png'))).arrayBuffer();
+        const img = await out.embedPng(pngBytes);
+        const page = out.addPage([redStage.width, redStage.height]);
+        page.drawImage(img, { x: 0, y: 0, width: redStage.width, height: redStage.height });
+        PdfTools.downloadBytes(await out.save(), 'redacted-flattened.pdf');
+      });
+
+      // 3. STRIP METADATA
+      let metaFile = null;
+      PdfTools.bindDropzone(document.getElementById('meta-zone'), document.getElementById('meta-input'), (files) => {
+        metaFile = files[0];
+        document.getElementById('meta-label').textContent = `Loaded: ${metaFile.name}`;
+      });
+      document.getElementById('meta-btn').addEventListener('click', async () => {
+        if (!metaFile) return CalcUI.toast('Select a PDF first');
+        const doc = await PDFDocument.load(await metaFile.arrayBuffer());
+        doc.setTitle(''); doc.setAuthor(''); doc.setSubject('');
+        doc.setKeywords([]); doc.setProducer(''); doc.setCreator('');
+        PdfTools.downloadBytes(await doc.save(), 'sanitized-no-metadata.pdf');
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="keywords" content="word to pdf, docx to pdf, excel to pdf, csv to pdf, markdown to pdf, html to pdf, pdf to text, pdf to csv">
+  <meta name="description" content="Convert Word (.docx), Excel (.xlsx/.csv), and Markdown/HTML to clean PDFs, or extract plain text from PDFs—100% locally in your browser.">
+  <title>Word, Excel/CSV &amp; Markdown to PDF + PDF to Text | CalcBase</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://calcbase.site/pdf-tools/office-data-pdf/">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Word, Excel, Markdown to PDF & PDF Text Extractor",
+    "url": "https://calcbase.site/pdf-tools/office-data-pdf/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to tool</a>
+  <div class="top-strip"><div class="top-strip-inner"><span>100% Client-Side Processing · Zero Server Uploads</span><span><a href="/pdf-tools/">← All PDF Tools</a></span></div></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs><linearGradient id="cl-g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#047857"/></linearGradient></defs>
+          <rect width="64" height="64" rx="16" fill="url(#cl-g)"/>
+          <rect x="14" y="14" width="36" height="36" rx="8" stroke="#fff" stroke-width="3.5" stroke-opacity="0.92"/>
+          <path d="M22 25h20M22 33h10M22 41h10" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+          <rect x="37" y="31" width="6" height="12" rx="2" fill="#34d399"/>
+        </svg>
+        CalcBase <span class="brand-tag">PDF</span>
+      </a>
+      <nav id="primary-nav" class="nav-links" aria-label="Primary">
+        <a href="/pdf-tools/merge-split-organize/">Merge &amp; Split</a>
+        <a href="/pdf-tools/esign-redact-security/">eSign &amp; Redact</a>
+        <a href="/pdf-tools/images-scan-pdf/">Images &amp; Scan</a>
+        <a href="/pdf-tools/office-data-pdf/" class="active">Office &amp; Data</a>
+        <a href="/pdf-tools/optimize-compare-pdf/">Compress &amp; Diff</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button">🌙 Dark</button>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-expanded="false">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/pdf-tools/">PDF Tools</a> <span>/</span> <span>Office &amp; Data</span></nav>
+    <section class="page-hero">
+      <h1>Word (.docx), Excel/CSV &amp; Markdown to PDF</h1>
+      <p class="subtitle">Convert spreadsheets, Word documents, and Markdown notes into clean PDFs—or extract text from digital PDFs.</p>
+    </section>
+
+    <div class="tab-bar" role="tablist">
+      <button class="tab-btn active" data-tab="xlsx">Excel / CSV to PDF</button>
+      <button class="tab-btn" data-tab="docx">Word (.docx) to PDF</button>
+      <button class="tab-btn" data-tab="md">Markdown / Text to PDF</button>
+      <button class="tab-btn" data-tab="p2t">PDF to Plain Text</button>
+    </div>
+
+    <section class="card tab-panel active" data-panel="xlsx">
+      <h2 class="card-title" style="margin-bottom:12px;">Excel (.xlsx) or CSV to Paginated PDF Table</h2>
+      <div class="dropzone" id="x2p-zone"><input type="file" id="x2p-input" accept=".xlsx,.xls,.csv"><strong id="x2p-label">Drop .xlsx or .csv file here</strong></div>
+      <div class="btn-row"><button type="button" class="btn btn-primary" id="x2p-btn">Convert to PDF Table</button></div>
+    </section>
+
+    <section class="card tab-panel" data-panel="docx">
+      <h2 class="card-title" style="margin-bottom:12px;">Word (.docx) to PDF</h2>
+      <div class="dropzone" id="d2p-zone"><input type="file" id="d2p-input" accept=".docx"><strong id="d2p-label">Drop .docx Word document here</strong></div>
+      <div class="btn-row"><button type="button" class="btn btn-primary" id="d2p-btn">Convert .docx to PDF</button></div>
+    </section>
+
+    <section class="card tab-panel" data-panel="md">
+      <h2 class="card-title" style="margin-bottom:12px;">Markdown / Plain Text to Styled PDF</h2>
+      <textarea id="md-input" rows="8" placeholder="# Document Title&#10;&#10;Write your notes or Markdown here..."></textarea>
+      <div class="btn-row"><button type="button" class="btn btn-primary" id="md-btn">Export PDF</button></div>
+    </section>
+
+    <section class="card tab-panel" data-panel="p2t">
+      <h2 class="card-title" style="margin-bottom:12px;">Extract Plain Text from PDF</h2>
+      <div class="dropzone" id="p2t-zone"><input type="file" id="p2t-input" accept="application/pdf"><strong id="p2t-label">Drop PDF to extract all text</strong></div>
+      <textarea id="p2t-out" rows="8" style="margin-top:14px;" readonly placeholder="Extracted text will appear here..."></textarea>
+      <div class="btn-row"><button type="button" class="btn btn-primary" id="p2t-copy">Copy Extracted Text</button></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-bottom"><span>© 2026 CalcBase.</span><span><a href="/pdf-tools/">All PDF Tools</a> · <a href="/privacy-policy/">Privacy Policy</a></span></div>
+  </footer>
+
+  <script src="/assets/common.js"></script>
+  <script src="/assets/pdf-common.js"></script>
+  <script>
+    (function () {
+      PdfTools.initPdfJs();
+      PdfTools.bindTabs();
+      const { jsPDF } = window.jspdf;
+
+      let xFile = null;
+      PdfTools.bindDropzone(document.getElementById('x2p-zone'), document.getElementById('x2p-input'), (f) => { xFile = f[0]; document.getElementById('x2p-label').textContent = xFile.name; });
+      document.getElementById('x2p-btn').addEventListener('click', async () => {
+        if (!xFile) return CalcUI.toast('Select an Excel or CSV file');
+        const wb = XLSX.read(await xFile.arrayBuffer(), { type: 'array' });
+        const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1 });
+        if (!rows.length) return CalcUI.toast('Empty spreadsheet');
+        const doc = new jsPDF();
+        doc.autoTable({ head: [rows[0]], body: rows.slice(1) });
+        doc.save('spreadsheet.pdf');
+      });
+
+      let dFile = null;
+      PdfTools.bindDropzone(document.getElementById('d2p-zone'), document.getElementById('d2p-input'), (f) => { dFile = f[0]; document.getElementById('d2p-label').textContent = dFile.name; });
+      document.getElementById('d2p-btn').addEventListener('click', async () => {
+        if (!dFile) return CalcUI.toast('Select a .docx file');
+        const res = await mammoth.extractRawText({ arrayBuffer: await dFile.arrayBuffer() });
+        const doc = new jsPDF();
+        const lines = doc.splitTextToSize(res.value || '', 180);
+        let y = 18;
+        lines.forEach((l) => { if (y > 280) { doc.addPage(); y = 18; } doc.text(l, 15, y); y += 7; });
+        doc.save('word-document.pdf');
+      });
+
+      document.getElementById('md-btn').addEventListener('click', () => {
+        const txt = document.getElementById('md-input').value;
+        if (!txt.trim()) return CalcUI.toast('Enter some text first');
+        const doc = new jsPDF();
+        const lines = doc.splitTextToSize(txt, 180);
+        let y = 18;
+        lines.forEach((l) => { if (y > 280) { doc.addPage(); y = 18; } doc.text(l, 15, y); y += 7; });
+        doc.save('markdown-notes.pdf');
+      });
+
+      PdfTools.bindDropzone(document.getElementById('p2t-zone'), document.getElementById('p2t-input'), async (f) => {
+        const pdfDoc = await pdfjsLib.getDocument({ data: await f[0].arrayBuffer() }).promise;
+        let out = '';
+        for (let i = 1; i <= pdfDoc.numPages; i++) {
+          const page = await pdfDoc.getPage(i);
+          const tc = await page.getTextContent();
+          out += `--- Page ${i} ---\n` + tc.items.map((it) => it.str).join(' ') + '\n\n';
+        }
+        document.getElementById('p2t-out').value = out.trim();
+        CalcUI.toast('Text extracted!');
+      });
+      document.getElementById('p2t-copy').addEventListener('click', () => {
+        navigator.clipboard?.writeText(document.getElementById('p2t-out').value);
+        CalcUI.toast('Copied extracted text!');
+      });
+    })();
+  </script>
+</body>
+</html>
