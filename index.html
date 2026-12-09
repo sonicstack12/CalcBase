@@ -111,12 +111,7 @@
         <span class="hero-eyebrow"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" style="vertical-align:-2px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Instant · Private · Zero Signups</span>
         <h1>Every PDF &amp; Financial Tool <span class="grad-text">Built for Speed.</span></h1>
         <p class="subtitle">Merge, eSign, redact, and compress PDFs without uploading a single byte—alongside 10 verified calculators for mortgages, 2026 taxes, AI API costs, and solar ROI.</p>
-        <div class="cmd-search">
-          <span aria-hidden="true" style="color:var(--text-subtle);"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
-          <input type="text" id="hub-search" aria-label="Search tools" placeholder="Search PDF tools or calculators (e.g. merge pdf, mortgage, gpt-6)...">
-          <span class="kbd-hint">/</span>
-        </div>
-        <div class="btn-row" style="margin-top:18px;">
+        <div class="btn-row" style="margin-top:20px;">
           <a class="btn btn-primary" href="/pdf-tools/">Open Private PDF Suite →</a>
           <a class="btn" href="#calculators">Browse All 11 Workspaces</a>
         </div>
@@ -529,30 +524,13 @@
   <script>
     (function () {
       let activeCat = 'all';
-      const searchEl = document.getElementById('hub-search');
       const cards = document.querySelectorAll('#hub-grid .hub-card');
 
       function filterCards() {
-        const q = searchEl.value.trim().toLowerCase();
         cards.forEach((card) => {
           const catOk = activeCat === 'all' || card.dataset.cat === activeCat;
-          const textOk = !q || (card.textContent + ' ' + (card.dataset.keywords || '')).toLowerCase().includes(q);
-          card.style.display = catOk && textOk ? 'flex' : 'none';
+          card.style.display = catOk ? 'flex' : 'none';
         });
-      }
-
-      searchEl.addEventListener('input', filterCards);
-      document.addEventListener('keydown', (e) => {
-        if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
-          e.preventDefault();
-          searchEl.focus();
-        }
-      });
-
-      const params = new URLSearchParams(window.location.search);
-      if (params.has('q')) {
-        searchEl.value = params.get('q');
-        filterCards();
       }
 
       document.querySelectorAll('#cat-tabs [data-cat]').forEach((btn) => {
