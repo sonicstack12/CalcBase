@@ -155,6 +155,16 @@
       }
     },
 
+    bindSpotlightCards() {
+      document.querySelectorAll('.hub-card').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        });
+      });
+    },
+
     getSavedScenarios() {
       try {
         return JSON.parse(localStorage.getItem('cl-saved-scenarios') || '[]');
@@ -167,5 +177,6 @@
   document.addEventListener('DOMContentLoaded', () => {
     window.CalcUI.bindThemeToggle();
     window.CalcUI.bindMobileMenu();
+    window.CalcUI.bindSpotlightCards();
   });
 })();
